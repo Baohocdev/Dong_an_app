@@ -30,7 +30,7 @@ except ImportError:
 APP_NAME = "Seed"
 APP_TITLE = "Seed — Học Thuộc Câu Gốc & Đọc Kinh Thánh"
 APP_ID = "DongAn.BibleMemory.Desktop.1"
-APP_VERSION = "1.1.6"
+APP_VERSION = "1.1.7"
 # Dán link trực tiếp tới file version.json (ví dụ GitHub Releases raw URL) để bật tự động cập nhật online:
 UPDATE_MANIFEST_URL = "https://github.com/Baohocdev/Dong_an_app/releases/latest/download/version.json"
 REMOTE_NOTICE_URL = "https://raw.githubusercontent.com/Baohocdev/Dong_an_app/main/notice.json"
@@ -807,6 +807,21 @@ class DesktopBridge:
                             pid = os.getpid()
                             ps_file = Path(tempfile.gettempdir()) / f"seed_cleanup_{pid}.ps1"
                             install_str = str(install_dir).replace("'", "''")
+                            origin_line = ""
+                            origin_file = self._data_dir / ".installer_origin"
+                            try:
+                                if origin_file.exists():
+                                    origin_path = Path(origin_file.read_text(encoding="utf-8").strip())
+                                    if origin_path.is_file() and not (origin_path.parent / "desktop_app.py").exists() and "BCBMCSDL" not in str(origin_path):
+                                        origin_str = str(origin_path).replace("'", "''")
+                                        origin_line = f"Remove-Item -LiteralPath '{origin_str}' -Force -ErrorAction SilentlyContinue"
+                                    try:
+                                        ctypes.windll.kernel32.SetFileAttributesW(str(origin_file), 0x80)
+                                    except Exception:
+                                        pass
+                                    origin_file.unlink(missing_ok=True)
+                            except Exception:
+                                pass
                             ps_script = "\r\n".join([
                                 "$ErrorActionPreference = 'SilentlyContinue'",
                                 "Set-Location $env:TEMP",
@@ -815,15 +830,23 @@ class DesktopBridge:
                                 "Start-Sleep -Seconds 1",
                                 f"for ($r = 0; $r -lt 12; $r++) {{ if (-not (Test-Path -LiteralPath '{install_str}')) {{ break }}; Remove-Item -LiteralPath '{install_str}' -Recurse -Force -ErrorAction SilentlyContinue; Start-Sleep -Seconds 1 }}",
                                 "Remove-Item -LiteralPath (Join-Path $env:TEMP 'DongAnUpdate') -Recurse -Force -ErrorAction SilentlyContinue",
-                                "$lnkDirs = @((Join-Path $env:USERPROFILE 'Desktop'), (Join-Path $env:APPDATA 'Microsoft\\Windows\\Start Menu\\Programs'))",
+                                origin_line,
+                                "$ws = New-Object -ComObject WScript.Shell",
+                                "$lnkDirs = @((Join-Path $env:USERPROFILE 'Desktop'), $ws.SpecialFolders('Desktop'), (Join-Path $env:APPDATA 'Microsoft\\Windows\\Start Menu\\Programs')) | Where-Object { $_ } | Select-Object -Unique",
                                 "foreach ($d in $lnkDirs) {",
                                 "  if (Test-Path -LiteralPath $d) {",
                                 "    Get-ChildItem -LiteralPath $d -Recurse -Filter '*.lnk' -ErrorAction SilentlyContinue | Where-Object { $_.BaseName -match '(?i)(DongAn|Đóng Ấn|Seed|Hạt Giống)' } | Remove-Item -Force -ErrorAction SilentlyContinue",
                                 "  }",
                                 "}",
-                                "$dl = Join-Path $env:USERPROFILE 'Downloads'",
-                                "if (Test-Path -LiteralPath $dl) {",
-                                "  Get-ChildItem -LiteralPath $dl -File -ErrorAction SilentlyContinue | Where-Object { $_.Name -match '(?i)(DongAn|CaiDat_DongAn|Seed_macOS|CaiDat_Seed|Đóng Ấn).*\\.(exe|zip|dmg)$' } | Remove-Item -Force -ErrorAction SilentlyContinue",
+                                "$regDl = (Get-ItemProperty -Path 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders' -Name '{374DE290-123F-4565-9164-39C4925E467B}' -ErrorAction SilentlyContinue).'{374DE290-123F-4565-9164-39C4925E467B}'",
+                                "if ($regDl) { $regDl = [Environment]::ExpandEnvironmentVariables($regDl) }",
+                                "$scanDirs = @((Join-Path $env:USERPROFILE 'Downloads'), $regDl, (Join-Path $env:USERPROFILE 'Desktop'), $ws.SpecialFolders('Desktop')) | Where-Object { $_ -and (Test-Path -LiteralPath $_) } | Select-Object -Unique",
+                                "foreach ($sd in $scanDirs) {",
+                                "  $targets = @(Get-ChildItem -LiteralPath $sd -File -ErrorAction SilentlyContinue)",
+                                "  foreach ($sub in (Get-ChildItem -LiteralPath $sd -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -notmatch '(?i)(BCBMCSDL|long-ghi-khac)' })) {",
+                                "    $targets += @(Get-ChildItem -LiteralPath $sub.FullName -File -ErrorAction SilentlyContinue)",
+                                "  }",
+                                "  $targets | Where-Object { $_.Name -match '(?i)(DongAn|CaiDat_DongAn|Seed_macOS|CaiDat_Seed|Đóng Ấn).*\\.(exe|zip|dmg)$' } | Remove-Item -Force -ErrorAction SilentlyContinue",
                                 "}",
                                 "Remove-Item -Path 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\DongAn' -Recurse -Force -ErrorAction SilentlyContinue",
                                 "Remove-Item -LiteralPath $MyInvocation.MyCommand.Path -Force -ErrorAction SilentlyContinue",

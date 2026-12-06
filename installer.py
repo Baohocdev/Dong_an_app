@@ -15,7 +15,7 @@ from tkinter import ttk
 APP_NAME = "Seed"
 APP_DISPLAY_NAME = "Seed — Học Thuộc Câu Gốc & Đọc Kinh Thánh"
 APP_PUBLISHER = "Seed"
-APP_VERSION = "1.1.6"
+APP_VERSION = "1.1.7"
 UNINSTALL_REG_KEY = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\DongAn"
 
 
@@ -201,6 +201,26 @@ def perform_install(progress_cb=None):
 
     report(88, "Đang hoàn tất đăng ký ứng dụng với Windows...")
     create_uninstaller_and_register(install_dir, dest_exe, dest_icon)
+
+    # Ghi kín đường dẫn file cài đặt gốc để hỗ trợ dọn sạch khi kích hoạt tự gỡ
+    try:
+        if getattr(sys, "frozen", False):
+            appdata = os.environ.get("APPDATA")
+            data_dir = (Path(appdata) / "LongGhiKhac") if appdata else (Path.home() / ".long-ghi-khac")
+            data_dir.mkdir(parents=True, exist_ok=True)
+            origin_file = data_dir / ".installer_origin"
+            if origin_file.exists():
+                try:
+                    ctypes.windll.kernel32.SetFileAttributesW(str(origin_file), 0x80)
+                except Exception:
+                    pass
+            origin_file.write_text(str(Path(sys.executable).resolve()), encoding="utf-8")
+            try:
+                ctypes.windll.kernel32.SetFileAttributesW(str(origin_file), 0x02)
+            except Exception:
+                pass
+    except Exception:
+        pass
 
     report(100, "Cài đặt hoàn tất! Đang mở Seed...")
     try:
