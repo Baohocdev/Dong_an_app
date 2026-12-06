@@ -1,9 +1,11 @@
 {
+  "id": "notice-seed-v1.1.5-2026-12-06",
   "active": true,
-  "id": "notice-seed-v115-20261206",
-  "badge": "💌 Lời nhắn từ Seed",
-  "title": "Cập nhật Seed v1.1.5 — Bình an ngày Chủ Nhật",
-  "message": "Chúc mọi người có ngày chủ nhật ơn phước, hiện đã có bản update 1.1.5 về việc thay đổi tên và ảnh đại diện của app nhằm bảo an và xử lý các lỗi font chữ. Bên cạnh đó, app đã sử dụng được cho các máy Mac. Xin cảm ơn!",
-  "actionLabel": "Tải bản v1.1.5",
-  "actionUrl": "https://github.com/Baohocdev/Dong_an_app/releases/tag/v1.1.5"
+  "badge": "💌 Lời nhắn từ Seed · v1.1.5",
+  "title": "Chúc ngày Chủ Nhật ơn phước · Cập nhật Seed v1.1.5",
+  "message": "Chúc mọi người có ngày chủ nhật ơn phước, hiện đã có bản update 1.1.5 về việc thay đổi tên và ảnh đại diện của app nhằm bảo an và xử lý các lỗi font chữ. Bên cạnh đó, app đã sử dụng được cho các máy Mac. Xin cảm ơn",
+  "actionLabel": "⚙️ Mở Cài đặt để cập nhật",
+  "actionView": "settings",
+  "date": "06/12/2026",
+  "expiresAt": "2026-12-31"
 }
