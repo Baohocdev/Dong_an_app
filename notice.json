@@ -1,11 +1,9 @@
 {
-  "id": "notice-v1.1.3-2026-12-05",
   "active": true,
-  "badge": "💌 Tin mới từ Bảo · Đóng Ấn v1.1.3",
-  "title": "Đã có bản cập nhật Đóng Ấn v1.1.3!",
-  "message": "Hiện tại app đã có bản mới nhất V1.1.3, mọi người có thể update ở phần cài đặt, vì app đang ở bản thử nghiệm nên có gì chưa đảm bảo nhờ mn báo cho Bảo nhe kkk",
-  "actionLabel": "⚙️ Mở Cài đặt để cập nhật",
-  "actionView": "settings",
-  "date": "05/12/2026",
-  "expiresAt": "2026-12-31"
+  "id": "notice-seed-v115-20261206",
+  "badge": "💌 Lời nhắn từ Seed",
+  "title": "Cập nhật Seed v1.1.5 — Bình an ngày Chủ Nhật",
+  "message": "Chúc mọi người có ngày chủ nhật ơn phước, hiện đã có bản update 1.1.5 về việc thay đổi tên và ảnh đại diện của app nhằm bảo an và xử lý các lỗi font chữ. Bên cạnh đó, app đã sử dụng được cho các máy Mac. Xin cảm ơn!",
+  "actionLabel": "Tải bản v1.1.5",
+  "actionUrl": "https://github.com/Baohocdev/Dong_an_app/releases/tag/v1.1.5"
 }
