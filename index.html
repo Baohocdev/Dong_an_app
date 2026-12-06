@@ -83,10 +83,20 @@
           </button>
           <kbd class="qs-kbd" aria-hidden="true">Ctrl K</kbd>
         </div>
-        <button class="theme-toggle-btn" id="quick-theme-toggle" title="Chuyển chế độ Sáng / Tối">
-          <span class="theme-icon" id="quick-theme-icon" aria-hidden="true"></span>
-          <span id="quick-theme-label">Chế độ tối</span>
-        </button>
+        <div class="sidebar-bottom-row">
+          <button class="theme-toggle-btn" id="quick-theme-toggle" title="Chuyển chế độ Sáng / Tối">
+            <span class="theme-icon" id="quick-theme-icon" aria-hidden="true"></span>
+            <span id="quick-theme-label">Chế độ tối</span>
+          </button>
+          <button type="button" class="sidebar-lock-btn" id="sidebar-quick-lock-btn" title="Khóa ứng dụng ngay" aria-label="Khóa ứng dụng ngay">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              <path d="M8 10V7.5a4 4 0 0 1 8 0V10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <rect x="4.5" y="10" width="15" height="11" rx="4" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.9"/>
+              <circle cx="12" cy="14.7" r="1.4" fill="currentColor"/>
+              <path d="M12 16.1v1.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
       </div>
     </aside>
 
@@ -266,6 +276,7 @@
   <script defer src="js/features/memoryTips.js"></script>
   <script defer src="js/features/vinylPlayer.js"></script>
   <script defer src="js/features/noticeClient.js"></script>
+  <script defer src="js/features/pinLock.js"></script>
   <script defer src="js/game/bibleCharacters.js"></script>
   <script defer src="js/game/bibleTimeline.js"></script>
   <script defer src="js/game/gameTimeline.js"></script>

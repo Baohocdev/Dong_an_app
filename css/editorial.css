@@ -98,16 +98,119 @@
   white-space: nowrap;
 }
 
-/* Fix clipped prestige pill in sidebar */
+/* Fix clipped & washed-out prestige pill in Light Alabaster sidebar */
 .sidebar .prestige-badge,
-.sidebar #sidebar-equipped-title .prestige-badge {
+.sidebar #sidebar-equipped-title .prestige-badge,
+.sidebar .sidebar-title-pill {
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   display: inline-flex;
-  font-size: 0.68rem;
-  padding: 2px 8px;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 9px;
+}
+
+.sidebar .sidebar-title-pill.tier-bronze {
+  background: linear-gradient(90deg, #f3e3d3, #ead2bc);
+  border: 1px solid #c99468;
+  color: #5a3114;
+  box-shadow: none;
+}
+
+.sidebar .sidebar-title-pill.tier-silver {
+  background: linear-gradient(90deg, #e7edf5, #dae3ef);
+  border: 1px solid #9eb0c9;
+  color: #24334a;
+  box-shadow: none;
+}
+
+.sidebar .sidebar-title-pill.tier-gold {
+  background: linear-gradient(90deg, #f7ebca, #efe0b4);
+  border: 1px solid #cfa349;
+  color: #5c3e08;
+  box-shadow: none;
+}
+
+.sidebar .sidebar-title-pill.tier-legend {
+  background: linear-gradient(90deg, #1b223a, #372352);
+  border: 1px solid #e6c373;
+  color: #ffe89e;
+  box-shadow: 0 2px 8px rgba(27, 34, 58, 0.22);
+}
+
+[data-theme="dark"] .sidebar .sidebar-title-pill.tier-bronze {
+  background: rgba(168, 114, 74, 0.24);
+  border-color: rgba(214, 156, 109, 0.55);
+  color: #f3cba7;
+}
+
+[data-theme="dark"] .sidebar .sidebar-title-pill.tier-silver {
+  background: rgba(148, 168, 198, 0.2);
+  border-color: rgba(196, 207, 223, 0.5);
+  color: #e2ecf8;
+}
+
+[data-theme="dark"] .sidebar .sidebar-title-pill.tier-gold {
+  background: linear-gradient(90deg, rgba(198, 167, 94, 0.28), rgba(142, 100, 22, 0.3));
+  border-color: #e6c373;
+  color: #ffefb8;
+}
+
+/* Bottom row: Theme toggle + cute quick-lock button */
+.sidebar-bottom-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.sidebar-bottom-row .theme-toggle-btn {
+  flex: 1;
+  min-width: 0;
+}
+
+.sidebar-lock-btn {
+  width: 40px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--gold-deep);
+  cursor: pointer;
+  transition: transform 140ms var(--ease-taste), background-color 140ms var(--ease-taste), border-color 140ms var(--ease-taste), color 140ms var(--ease-taste);
+}
+
+.sidebar-lock-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+.sidebar-lock-btn:hover {
+  background: var(--gold-soft);
+  border-color: var(--gold);
+  color: var(--gold-deep);
+  transform: translateY(-1px);
+}
+
+.sidebar-lock-btn:active {
+  transform: scale(0.94);
+}
+
+[data-theme="dark"] .sidebar-lock-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--border);
+  color: var(--gold);
+}
+
+[data-theme="dark"] .sidebar-lock-btn:hover {
+  background: var(--gold-soft);
+  border-color: var(--gold);
 }
 
 .nav-group-label {
@@ -949,9 +1052,184 @@ textarea:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   .view.active, .btn, .nav-item, .dash-due-chip, .topic-card, .verse-row, .title-card, .tip-card,
-  .xmas-flake, .xmas-hang, .xmas-santa-peek, .xmas-tree-hero, .xmas-star-glow {
+  .xmas-flake, .xmas-hang, .xmas-santa-peek, .xmas-tree-hero, .xmas-star-glow, .pin-dots {
     animation: none !important;
     transition: none !important;
     transform: none !important;
   }
+}
+
+/* ==========================================================================
+   PIN LOCK OVERLAY (4-digit 1-9 Keypad + Keyboard Support)
+   ========================================================================== */
+html.pin-boot-pending #app-shell,
+html.pin-is-locked #app-shell {
+  visibility: hidden !important;
+  pointer-events: none !important;
+  user-select: none !important;
+}
+
+.pin-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(14, 19, 31, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 20px;
+}
+
+.pin-overlay-modal {
+  background: rgba(14, 19, 31, 0.62);
+}
+
+.pin-card {
+  position: relative;
+  width: 100%;
+  max-width: 348px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  padding: 28px 24px 24px;
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+}
+
+.pin-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.pin-close-btn:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.pin-logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  margin: 0 auto 12px;
+  display: block;
+}
+
+.pin-title {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  color: var(--text);
+}
+
+.pin-sub {
+  margin: 0 0 18px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.pin-dots {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.pin-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+  background: transparent;
+  transition: background-color 140ms var(--ease-taste), transform 140ms var(--ease-taste), border-color 140ms var(--ease-taste);
+}
+
+.pin-dot.filled {
+  background: var(--gold);
+  border-color: var(--gold);
+  transform: scale(1.12);
+}
+
+.pin-shake {
+  animation: pinShake 320ms ease-in-out;
+}
+
+@keyframes pinShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+.pin-msg {
+  min-height: 1.3em;
+  margin: 0 0 18px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.pin-msg.is-error {
+  color: #c53030;
+  font-weight: 600;
+}
+
+[data-theme="dark"] .pin-msg.is-error {
+  color: #fc8181;
+}
+
+.pin-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.pin-key {
+  height: 54px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 90ms var(--ease-taste), background-color 120ms var(--ease-taste), border-color 120ms var(--ease-taste);
+}
+
+.pin-key:hover:not(:disabled) {
+  background: var(--surface-hover);
+  border-color: var(--gold);
+}
+
+.pin-key:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.pin-key-util {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.pin-key-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
 }

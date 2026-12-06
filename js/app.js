@@ -2451,6 +2451,33 @@
         <div class="card">
           <div class="setting-row">
             <div class="setting-info">
+              <h4>Khóa mật khẩu (Mã PIN 4 số) ${LGK.pinLock && LGK.pinLock.isEnabled(state) ? '<span class="badge badge-mastered" style="margin-left:6px;">Đang bật</span>' : '<span class="badge" style="margin-left:6px;">Đang tắt</span>'}</h4>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              ${LGK.pinLock && LGK.pinLock.isEnabled(state)
+                ? `<button class="btn btn-secondary btn-sm" id="settings-pin-change-btn" type="button">Đổi mã PIN</button>
+                   <button class="btn btn-secondary btn-sm" id="settings-pin-locknow-btn" type="button">Khóa ngay</button>
+                   <button class="btn btn-danger-soft btn-sm" id="settings-pin-disable-btn" type="button">Tắt khóa</button>`
+                : `<button class="btn btn-primary btn-sm" id="settings-pin-enable-btn" type="button">Đặt mã PIN</button>`}
+            </div>
+          </div>
+          ${LGK.pinLock && LGK.pinLock.isEnabled(state) ? `
+            <div class="setting-row" style="margin-top:14px; padding-top:14px; border-top:1px solid var(--border);">
+              <div class="setting-info">
+                <h4>Tự động khóa khi không sử dụng</h4>
+              </div>
+              <div class="segmented" role="group" aria-label="Thời gian tự động khóa">
+                ${[0, 5, 10, 20, 50].map((m) => `
+                  <button type="button" class="${(LGK.pinLock.getAutoLockMinutes(state) === m) ? 'active' : ''}" data-set-autolock="${m}">${m === 0 ? 'Tắt' : `${m} phút`}</button>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+
+        <div class="card">
+          <div class="setting-row">
+            <div class="setting-info">
               <h4>Phiên bản &amp; Cập nhật ứng dụng <span id="settings-app-version" class="badge badge-learning" style="margin-left:6px;">v1.0.0</span></h4>
               <p id="settings-update-status">Mọi câu gốc, lịch sử học và câu đã tô sáng được lưu riêng nên không bao giờ bị mất khi cập nhật bản mới.</p>
             </div>
@@ -2538,6 +2565,27 @@
 
     const importInput = document.getElementById('settings-import-input');
     document.getElementById('settings-import-btn')?.addEventListener('click', () => importInput?.click());
+
+    document.getElementById('settings-pin-enable-btn')?.addEventListener('click', () => {
+      LGK.pinLock?.openManageModal('enable');
+    });
+    document.getElementById('settings-pin-change-btn')?.addEventListener('click', () => {
+      LGK.pinLock?.openManageModal('change');
+    });
+    document.getElementById('settings-pin-disable-btn')?.addEventListener('click', () => {
+      LGK.pinLock?.openManageModal('disable');
+    });
+    document.getElementById('settings-pin-locknow-btn')?.addEventListener('click', () => {
+      LGK.pinLock?.lockNow();
+    });
+    container.querySelectorAll('[data-set-autolock]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mins = Number(btn.dataset.setAutolock) || 0;
+        LGK.pinLock?.setAutoLockMinutes(mins);
+        renderSettings();
+        showToast(mins === 0 ? 'Đã tắt tự động khóa.' : `Sẽ tự động khóa sau ${mins} phút không sử dụng.`);
+      });
+    });
 
     document.getElementById('settings-copy-email-btn')?.addEventListener('click', () => {
       const email = 'hunryo159@gmail.com';
@@ -3033,9 +3081,13 @@
           renderCurrentView();
           observeScrollReveals();
         }
+        if (LGK.pinLock) {
+          LGK.pinLock.enforceIfLocked();
+        }
       } else {
         LGK.storage.saveState(state);
       }
+      document.documentElement.classList.remove('pin-boot-pending');
       if (LGK.noticeClient && typeof LGK.noticeClient.startPolling === 'function') {
         LGK.noticeClient.startPolling({ getState: () => state, persist, escapeHtml, switchView });
       }
@@ -3046,6 +3098,22 @@
   // Bootstrapping
   // ==========================================================================
   function init() {
+    // Block direct file:// bypass (e.g. opening _internal/index.html directly in browser)
+    if (window.location.protocol === 'file:') {
+      document.body.innerHTML = '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:sans-serif;background:#0e131f;color:#e8dcc8;text-align:center;padding:24px;"><div><h2 style="margin:0 0 8px;">Seed</h2><p style="opacity:0.75;margin:0;">Vui lòng mở bằng ứng dụng Seed.</p></div></div>';
+      return;
+    }
+
+    // Fail-closed: hide app-shell until desktop hydration confirms PIN lock status
+    if (window.location.hostname === '127.0.0.1') {
+      document.documentElement.classList.add('pin-boot-pending');
+      setTimeout(() => {
+        if (!(global.pywebview && global.pywebview.api && typeof global.pywebview.api.load_data === 'function')) {
+          document.documentElement.classList.remove('pin-boot-pending');
+        }
+      }, 900);
+    }
+
     applyThemeAndTypography();
     updateDueBadges();
     syncQuickSearchToggleUI();
@@ -3236,6 +3304,27 @@
         setStartWithQuickSearch
       });
     }
+
+    if (LGK.pinLock) {
+      LGK.pinLock.init({
+        getState: () => state,
+        persist,
+        showToast,
+        onChanged: () => {
+          if (ui.currentView === 'settings') renderSettings();
+        }
+      });
+      LGK.pinLock.enforceIfLocked();
+    }
+
+    document.getElementById('sidebar-quick-lock-btn')?.addEventListener('click', () => {
+      if (!LGK.pinLock) return;
+      if (LGK.pinLock.isEnabled(state)) {
+        LGK.pinLock.lockNow();
+      } else {
+        LGK.pinLock.openManageModal('enable');
+      }
+    });
 
     updateEquippedTitleBadge();
     const urlView = new URLSearchParams(window.location.search).get('view');

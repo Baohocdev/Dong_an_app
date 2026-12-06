@@ -12,10 +12,10 @@ from pathlib import Path
 import tkinter as tk
 from tkinter import ttk
 
-APP_NAME = "Đóng Ấn"
-APP_DISPLAY_NAME = "Đóng Ấn — Học Thuộc Câu Gốc & Đọc Kinh Thánh"
-APP_PUBLISHER = "Đóng Ấn"
-APP_VERSION = "1.1.5"
+APP_NAME = "Seed"
+APP_DISPLAY_NAME = "Seed — Học Thuộc Câu Gốc & Đọc Kinh Thánh"
+APP_PUBLISHER = "Seed"
+APP_VERSION = "1.1.6"
 UNINSTALL_REG_KEY = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\DongAn"
 
 
@@ -99,7 +99,13 @@ $sc.Save()
 
     for target_dir in (desktop_dir, start_menu_dir):
         if target_dir.exists():
-            shutil.copy2(tmp_lnk, target_dir / "Đóng Ấn.lnk")
+            old_lnk = target_dir / "Đóng Ấn.lnk"
+            if old_lnk.exists():
+                try:
+                    old_lnk.unlink()
+                except OSError:
+                    pass
+            shutil.copy2(tmp_lnk, target_dir / "Seed.lnk")
 
     try:
         tmp_lnk.unlink()
@@ -114,7 +120,7 @@ chcp 65001 >nul
 echo Dang go cai dat Dong An...
 taskkill /F /IM DongAn.exe /T >nul 2>&1
 timeout /t 1 /nobreak >nul
-powershell -NoProfile -Command "$ws = New-Object -ComObject WScript.Shell; Remove-Item -Force -ErrorAction SilentlyContinue (Join-Path $ws.SpecialFolders('Desktop') 'Đóng Ấn.lnk'); Remove-Item -Force -ErrorAction SilentlyContinue (Join-Path $env:APPDATA 'Microsoft\\Windows\\Start Menu\\Programs\\Đóng Ấn.lnk')"
+powershell -NoProfile -Command "$ws = New-Object -ComObject WScript.Shell; foreach ($n in @('Seed.lnk','Đóng Ấn.lnk')) {{ Remove-Item -Force -ErrorAction SilentlyContinue (Join-Path $ws.SpecialFolders('Desktop') $n); Remove-Item -Force -ErrorAction SilentlyContinue (Join-Path $env:APPDATA ('Microsoft\\Windows\\Start Menu\\Programs\\' + $n)) }}"
 reg delete "HKCU\\{UNINSTALL_REG_KEY}" /f >nul 2>&1
 start "" /b cmd /c "timeout /t 1 /nobreak >nul & rmdir /s /q \\"{install_dir}\\""
 """
@@ -144,7 +150,7 @@ def perform_install(progress_cb=None):
     if not src_exe.exists():
         src_exe = bundle_dir / "DongAn.exe"
     if not src_zip.exists() and not src_exe.exists():
-        raise FileNotFoundError("Không tìm thấy gói ứng dụng Đóng Ấn trong bộ cài đặt.")
+        raise FileNotFoundError("Không tìm thấy gói ứng dụng Seed trong bộ cài đặt.")
 
     src_icon = bundle_dir / "payload" / "app_icon.ico"
     if not src_icon.exists():
@@ -152,13 +158,13 @@ def perform_install(progress_cb=None):
 
     install_dir = get_install_dir()
     dest_exe = install_dir / "DongAn.exe"
-    dest_icon = install_dir / "app_icon.ico"
+    dest_icon = install_dir / "seed_icon.ico"
 
     report(15, "Đang đóng phiên bản cũ (nếu đang mở)...")
     _run_hidden(["taskkill", "/F", "/IM", "DongAn.exe", "/T"])
     time.sleep(0.7)
 
-    report(40, "Đang cài đặt ứng dụng Đóng Ấn (chế độ khởi động nhanh)...")
+    report(40, "Đang cài đặt ứng dụng Seed (chế độ khởi động nhanh)...")
     install_dir.mkdir(parents=True, exist_ok=True)
     if src_zip.exists():
         # Dọn sạch bản cũ (kể cả chuyển từ --onefile sang --onedir) với cơ chế thử lại nếu Windows nhả khóa chậm
@@ -196,7 +202,7 @@ def perform_install(progress_cb=None):
     report(88, "Đang hoàn tất đăng ký ứng dụng với Windows...")
     create_uninstaller_and_register(install_dir, dest_exe, dest_icon)
 
-    report(100, "Cài đặt hoàn tất! Đang mở Đóng Ấn...")
+    report(100, "Cài đặt hoàn tất! Đang mở Seed...")
     try:
         os.startfile(str(dest_exe))
     except Exception:
@@ -233,7 +239,7 @@ def run_gui():
 
     tk.Label(
         header,
-        text="ĐÓNG ẤN",
+        text="SEED",
         font=("Segoe UI", 20, "bold"),
         fg="#E8DCC8",
         bg="#1F2A44",
@@ -251,9 +257,9 @@ def run_gui():
     body.pack(fill="both", expand=True)
 
     headline = (
-        f"Sẵn sàng cập nhật Đóng Ấn v{APP_VERSION}"
+        f"Sẵn sàng cập nhật Seed v{APP_VERSION}"
         if is_update
-        else f"Cài đặt nhanh Đóng Ấn v{APP_VERSION} (1 chạm)"
+        else f"Cài đặt nhanh Seed v{APP_VERSION} (1 chạm)"
     )
     subline = (
         "Mọi câu gốc, lịch sử học thuộc và câu đã tô sáng trước đó\nđược giữ nguyên 100%."

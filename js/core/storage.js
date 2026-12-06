@@ -18,7 +18,8 @@
       voiceGender: 'female',
       wheelTurnSpeed: 'medium',
       startWithQuickSearch: false,
-      recentQuickSearches: []
+      recentQuickSearches: [],
+      pinLock: { enabled: false, salt: '', hash: '', failedAttempts: 0, autoLockMinutes: 0 }
     };
   }
 

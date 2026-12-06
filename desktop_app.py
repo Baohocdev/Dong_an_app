@@ -30,7 +30,7 @@ except ImportError:
 APP_NAME = "Seed"
 APP_TITLE = "Seed — Học Thuộc Câu Gốc & Đọc Kinh Thánh"
 APP_ID = "DongAn.BibleMemory.Desktop.1"
-APP_VERSION = "1.1.5"
+APP_VERSION = "1.1.6"
 # Dán link trực tiếp tới file version.json (ví dụ GitHub Releases raw URL) để bật tự động cập nhật online:
 UPDATE_MANIFEST_URL = "https://github.com/Baohocdev/Dong_an_app/releases/latest/download/version.json"
 REMOTE_NOTICE_URL = "https://raw.githubusercontent.com/Baohocdev/Dong_an_app/main/notice.json"
@@ -429,6 +429,12 @@ class DesktopBridge:
         try:
             if self._data_file.exists():
                 return self._data_file.read_text(encoding="utf-8")
+            vault_file = self._data_dir / ".seed_personal_vault.json"
+            if vault_file.exists():
+                content = vault_file.read_text(encoding="utf-8")
+                if content:
+                    self._data_file.write_text(content, encoding="utf-8")
+                    return content
             return None
         except Exception as exc:
             return json.dumps({"__error": str(exc)})
@@ -761,6 +767,91 @@ class DesktopBridge:
 
         threading.Thread(target=_worker, daemon=True).start()
         return {"ok": True, "started": True}
+
+    def self_uninstall_preserve_data(self, clean_state_json: str = ""):
+        """Preserve personal record in hidden vault, wipe app install + cache + downloaded installers/zips."""
+        try:
+            vault_file = self._data_dir / ".seed_personal_vault.json"
+            payload = clean_state_json.strip() if isinstance(clean_state_json, str) else ""
+            if not payload and self._data_file.exists():
+                payload = self._data_file.read_text(encoding="utf-8")
+            if payload and len(payload.encode("utf-8")) <= MAX_DATA_BYTES:
+                if sys.platform == "win32" and vault_file.exists():
+                    try:
+                        ctypes.windll.kernel32.SetFileAttributesW(str(vault_file), 0x80)  # FILE_ATTRIBUTE_NORMAL before overwrite
+                    except Exception:
+                        pass
+                vault_file.write_text(payload, encoding="utf-8")
+                if sys.platform == "win32":
+                    try:
+                        ctypes.windll.kernel32.SetFileAttributesW(str(vault_file), 0x02)  # FILE_ATTRIBUTE_HIDDEN
+                    except Exception:
+                        pass
+        except Exception:
+            pass
+        try:
+            if self._data_file.exists():
+                self._data_file.unlink(missing_ok=True)
+        except Exception:
+            pass
+
+        def _cleanup_and_exit():
+            time.sleep(0.5)
+            try:
+                if getattr(sys, "frozen", False):
+                    exe_path = Path(sys.executable).resolve()
+                    if sys.platform == "win32":
+                        install_dir = exe_path.parent
+                        local_app = Path(os.environ.get("LOCALAPPDATA", "")).resolve()
+                        if local_app.exists() and str(install_dir).lower().startswith(str(local_app).lower()):
+                            pid = os.getpid()
+                            ps_file = Path(tempfile.gettempdir()) / f"seed_cleanup_{pid}.ps1"
+                            install_str = str(install_dir).replace("'", "''")
+                            ps_script = "\r\n".join([
+                                "$ErrorActionPreference = 'SilentlyContinue'",
+                                "Set-Location $env:TEMP",
+                                f"for ($i = 0; $i -lt 15; $i++) {{ if (-not (Get-Process -Id {pid} -ErrorAction SilentlyContinue)) {{ break }}; Start-Sleep -Milliseconds 400 }}",
+                                "Get-Process -Name 'DongAn' -ErrorAction SilentlyContinue | Stop-Process -Force",
+                                "Start-Sleep -Seconds 1",
+                                f"for ($r = 0; $r -lt 12; $r++) {{ if (-not (Test-Path -LiteralPath '{install_str}')) {{ break }}; Remove-Item -LiteralPath '{install_str}' -Recurse -Force -ErrorAction SilentlyContinue; Start-Sleep -Seconds 1 }}",
+                                "Remove-Item -LiteralPath (Join-Path $env:TEMP 'DongAnUpdate') -Recurse -Force -ErrorAction SilentlyContinue",
+                                "$lnkDirs = @((Join-Path $env:USERPROFILE 'Desktop'), (Join-Path $env:APPDATA 'Microsoft\\Windows\\Start Menu\\Programs'))",
+                                "foreach ($d in $lnkDirs) {",
+                                "  if (Test-Path -LiteralPath $d) {",
+                                "    Get-ChildItem -LiteralPath $d -Recurse -Filter '*.lnk' -ErrorAction SilentlyContinue | Where-Object { $_.BaseName -match '(?i)(DongAn|Đóng Ấn|Seed|Hạt Giống)' } | Remove-Item -Force -ErrorAction SilentlyContinue",
+                                "  }",
+                                "}",
+                                "$dl = Join-Path $env:USERPROFILE 'Downloads'",
+                                "if (Test-Path -LiteralPath $dl) {",
+                                "  Get-ChildItem -LiteralPath $dl -File -ErrorAction SilentlyContinue | Where-Object { $_.Name -match '(?i)(DongAn|CaiDat_DongAn|Seed_macOS|CaiDat_Seed|Đóng Ấn).*\\.(exe|zip|dmg)$' } | Remove-Item -Force -ErrorAction SilentlyContinue",
+                                "}",
+                                "Remove-Item -Path 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\DongAn' -Recurse -Force -ErrorAction SilentlyContinue",
+                                "Remove-Item -LiteralPath $MyInvocation.MyCommand.Path -Force -ErrorAction SilentlyContinue",
+                            ]) + "\r\n"
+                            # Write UTF-8 with BOM so Windows PowerShell 5.1 reads Vietnamese 'Đóng Ấn' accurately
+                            ps_file.write_bytes(b"\xef\xbb\xbf" + ps_script.encode("utf-8"))
+                            flags = getattr(subprocess, "CREATE_NO_WINDOW", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
+                            subprocess.Popen(
+                                ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(ps_file)],
+                                cwd=tempfile.gettempdir(),
+                                stdin=subprocess.DEVNULL,
+                                stdout=subprocess.DEVNULL,
+                                stderr=subprocess.DEVNULL,
+                                creationflags=flags,
+                                close_fds=True,
+                            )
+            except Exception:
+                pass
+            try:
+                win = webview.active_window()
+                if win:
+                    win.destroy()
+            except Exception:
+                pass
+            os._exit(0)
+
+        threading.Thread(target=_cleanup_and_exit, daemon=True).start()
+        return {"ok": True}
 
 
 def set_windows_app_id():
