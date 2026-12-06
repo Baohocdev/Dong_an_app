@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light" data-font-family="serif" data-align="left">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' https: data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <title>Seed — Học Thuộc Câu Gốc &amp; Đọc Kinh Thánh</title>
+  <link rel="icon" type="image/png" href="assets/app_icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Dancing+Script:wght@600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@500;600;700&family=Pacifico&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/study.css" />
+  <link rel="stylesheet" href="css/bible.css" />
+  <link rel="stylesheet" href="css/vinyl.css" />
+  <link rel="stylesheet" href="css/editorial.css" />
+  <link rel="stylesheet" href="css/game.css" />
+  <link rel="stylesheet" href="css/timeline.css" />
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <!-- Desktop Sidebar (clean & quiet) -->
+    <aside class="sidebar" aria-label="Điều hướng chính">
+      <div class="brand">
+        <img src="assets/logo.png" alt="Logo Seed" class="brand-logo-img" />
+        <div>
+          <h1 class="brand-title">Seed</h1>
+          <p class="brand-subtitle" id="sidebar-equipped-title">Học thuộc câu gốc</p>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Danh mục chính">
+        <div class="nav-group-label">Học &amp; Đọc</div>
+        <button class="nav-item active" data-view="dashboard">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Hôm nay</span>
+          <span class="nav-badge hidden" id="sidebar-due-badge" aria-label="0 câu cần ôn hôm nay">0</span>
+        </button>
+        <button class="nav-item" data-view="library">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>Thư viện</span>
+        </button>
+        <button class="nav-item" data-view="practice">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <span>Luyện tập</span>
+        </button>
+        <button class="nav-item" data-view="bible">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span>Kinh Thánh</span>
+        </button>
+
+        <div class="nav-group-label">Không gian &amp; Trò chơi</div>
+        <button class="nav-item" data-view="game">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15.5" cy="11" r="1"/><circle cx="17.5" cy="13" r="1"/></svg>
+          <span>Trò chơi</span>
+        </button>
+        <button class="nav-item" data-view="music">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3a9 9 0 0 1 6.36 2.64"/></svg>
+          <span>Âm nhạc</span>
+        </button>
+        <button class="nav-item" data-view="titles">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          <span>Danh hiệu</span>
+        </button>
+
+        <div class="nav-group-label">Hỗ trợ</div>
+        <button class="nav-item" data-view="tips">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+          <span>Mẹo nhớ</span>
+        </button>
+        <button class="nav-item" data-view="settings">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Cài đặt</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-quicksearch-bar" id="sidebar-quicksearch-bar">
+          <button type="button" class="sidebar-qs-btn" id="sidebar-qs-open-btn" data-view="quicksearch" title="Mở Tìm nhanh câu gốc (Ctrl+K)">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span>Tìm nhanh</span>
+          </button>
+          <kbd class="qs-kbd" aria-hidden="true">Ctrl K</kbd>
+        </div>
+        <button class="theme-toggle-btn" id="quick-theme-toggle" title="Chuyển chế độ Sáng / Tối">
+          <span class="theme-icon" id="quick-theme-icon" aria-hidden="true"></span>
+          <span id="quick-theme-label">Chế độ tối</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Mobile Header -->
+      <header class="mobile-header">
+        <div class="brand-compact">
+          <img src="assets/logo.png" alt="Logo" class="brand-logo-img small" />
+          <span class="brand-title">Seed</span>
+        </div>
+        <button class="icon-btn" id="mobile-theme-toggle" aria-label="Đổi giao diện Sáng/Tối"></button>
+      </header>
+
+      <!-- VIEW 1: DASHBOARD -->
+      <section class="view active" id="view-dashboard" aria-label="Trang chủ hôm nay"></section>
+
+      <!-- VIEW 2: LIBRARY -->
+      <section class="view" id="view-library" aria-label="Thư viện câu gốc"></section>
+
+      <!-- VIEW 3: PRACTICE STUDIO -->
+      <section class="view" id="view-practice" aria-label="Phòng luyện tập"></section>
+
+      <!-- VIEW 4: BIBLE OPEN-BOOK READER (1925) -->
+      <section class="view" id="view-bible" aria-label="Đọc Kinh Thánh 1925"></section>
+
+      <!-- VIEW 5: ACHIEVEMENT TITLES (50 TITLES) -->
+      <section class="view" id="view-titles" aria-label="50 Danh hiệu thành tích"></section>
+
+      <!-- VIEW 6: SETTINGS -->
+      <section class="view" id="view-settings" aria-label="Cài đặt"></section>
+
+      <!-- VIEW 7: QUICK SEARCH (TÌM NHANH) -->
+      <section class="view" id="view-quicksearch" aria-label="Tìm nhanh câu gốc"></section>
+
+      <!-- VIEW 8: MEMORY TIPS (MẸO NHỚ LÂU) -->
+      <section class="view" id="view-tips" aria-label="Mẹo học nhanh và nhớ lâu"></section>
+
+      <!-- VIEW 9: COZY GHIBLI SCRIPTURE GAME (TRÒ CHƠI) -->
+      <section class="view" id="view-game" aria-label="Trò chơi luyện câu gốc"></section>
+
+      <!-- VIEW 10: VINTAGE VINYL MUSIC ROOM (ÂM NHẠC) -->
+      <section class="view" id="view-music" aria-label="Phòng đĩa than âm nhạc"></section>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Điều hướng di động">
+      <button class="bottom-nav-item active" data-view="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Hôm nay</span>
+      </button>
+      <button class="bottom-nav-item" data-view="library">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Thư viện</span>
+      </button>
+      <button class="bottom-nav-item" data-view="practice">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        <span>Luyện tập</span>
+      </button>
+      <button class="bottom-nav-item" data-view="bible">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span>Kinh Thánh</span>
+      </button>
+      <button class="bottom-nav-item" data-view="titles">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+        <span>Danh hiệu</span>
+      </button>
+      <button class="bottom-nav-item" data-view="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Cài đặt</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal: Add / Edit Verse -->
+  <div class="modal-overlay hidden" id="verse-modal" role="dialog" aria-modal="true" aria-labelledby="verse-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="verse-modal-title">Thêm câu gốc mới</h2>
+        <button class="icon-btn" id="close-verse-modal" aria-label="Đóng">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="verse-form" class="modal-form">
+        <input type="hidden" id="verse-id" />
+        <div class="form-row">
+          <div class="form-group">
+            <label for="verse-reference">Địa chỉ câu gốc *</label>
+            <input type="text" id="verse-reference" placeholder="Ví dụ: Giăng 3:16" required />
+          </div>
+          <div class="form-group">
+            <label for="verse-topic">Chủ đề</label>
+            <input type="text" id="verse-topic" list="topic-suggestions" placeholder="Bình an, Đức tin..." />
+            <datalist id="topic-suggestions">
+              <option value="Bình an"></option>
+              <option value="Đức tin"></option>
+              <option value="Tình yêu thương"></option>
+              <option value="Khích lệ"></option>
+              <option value="Khôn ngoan"></option>
+              <option value="Lời Chúa"></option>
+              <option value="Biết ơn"></option>
+            </datalist>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="verse-translation">Bản dịch</label>
+          <input type="text" id="verse-translation" placeholder="Truyền Thống 1925" value="Truyền Thống 1925" />
+        </div>
+        <div class="form-group">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <label for="verse-text">Nội dung câu gốc *</label>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span id="verse-autofill-badge" style="font-size:0.74rem; color:var(--gold); font-weight:600;"></span>
+              <button type="button" id="verse-unlock-text-btn" class="hidden" style="border:none; background:transparent; color:var(--text-muted); font-size:0.74rem; text-decoration:underline; cursor:pointer; padding:0;">Mở khóa sửa</button>
+            </div>
+          </div>
+          <textarea id="verse-text" rows="4" placeholder="Gõ địa chỉ câu gốc ở trên (ví dụ: Giăng 3:16 hoặc math5,10) để tự hiện nguyên văn 1925..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="verse-notes">Ghi chú suy ngẫm / Áp dụng</label>
+          <textarea id="verse-notes" rows="2" placeholder="Lời nhắc nhở cá nhân hoặc ngữ cảnh của câu gốc..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="verse-audio-url">Âm thanh hỗ trợ (Link MP3 từ Web Bible hoặc tệp trên máy — tùy chọn)</label>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="verse-audio-url" placeholder="Để trống để dùng giọng đọc tiếng Việt tự động, hoặc dán link .mp3..." style="flex:1;" />
+            <button type="button" class="btn btn-secondary btn-sm" id="pick-audio-file-btn">Chọn tệp MP3</button>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancel-verse-modal">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu câu gốc</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Verse Card Studio -->
+  <div class="modal-overlay hidden" id="card-modal" role="dialog" aria-modal="true" aria-labelledby="card-modal-title">
+    <div class="modal-card modal-studio">
+      <div class="modal-header">
+        <h2 id="card-modal-title">Tạo ảnh trích dẫn câu gốc</h2>
+        <button class="icon-btn" id="close-card-modal" aria-label="Đóng">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="card-studio-layout">
+        <div class="canvas-preview-wrap">
+          <canvas id="verse-card-canvas" width="1080" height="1080"></canvas>
+        </div>
+        <div class="card-studio-controls" id="card-style-picker"></div>
+      </div>
+      <div class="modal-actions" style="margin-top:16px;">
+        <button type="button" class="btn btn-secondary" id="cancel-card-modal">Đóng</button>
+        <button type="button" class="btn btn-primary" id="download-card-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Tải ảnh PNG
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- Scripts (Core -> Features -> Game -> App) -->
+  <script defer src="js/core/vietnamese.js"></script>
+  <script defer src="js/core/srs.js"></script>
+  <script defer src="js/core/seedData.js"></script>
+  <script defer src="js/core/storage.js"></script>
+  <script defer src="js/core/bibleIndex.js"></script>
+  <script defer src="js/features/verseCard.js"></script>
+  <script defer src="js/features/growthTree.js"></script>
+  <script defer src="js/features/titles.js"></script>
+  <script defer src="js/features/bibleReader.js"></script>
+  <script defer src="js/features/quickSearch.js"></script>
+  <script defer src="js/features/memoryTips.js"></script>
+  <script defer src="js/features/vinylPlayer.js"></script>
+  <script defer src="js/features/noticeClient.js"></script>
+  <script defer src="js/game/bibleCharacters.js"></script>
+  <script defer src="js/game/bibleTimeline.js"></script>
+  <script defer src="js/game/gameTimeline.js"></script>
+  <script defer src="js/game/gameMode.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

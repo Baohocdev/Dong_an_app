@@ -1,0 +1,753 @@
+/* ==========================================================================
+   VINTAGE VINYL TURNTABLE & RECORD CRATE (PHÒNG ĐĨA THAN CỔ ĐIỂN)
+   ========================================================================== */
+.vinyl-room-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.vinyl-rpm-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #251a13, #1a120d);
+  border: 1px solid rgba(215, 184, 106, 0.52);
+  color: #f3d27a;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.vinyl-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6b7280;
+}
+
+.vinyl-status-dot.live {
+  background: #34d399;
+  box-shadow: 0 0 10px #34d399;
+}
+
+.vinyl-stage-grid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 22px;
+  align-items: stretch;
+}
+
+/* Vintage Walnut Wood Turntable Cabinet */
+.turntable-cabinet {
+  position: relative;
+  border-radius: 24px;
+  padding: 26px 26px 22px;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 206, 128, 0.22) 0%, transparent 48%),
+    linear-gradient(145deg, #3a271a 0%, #24170f 48%, #180f0a 100%);
+  border: 2px solid rgba(198, 167, 94, 0.55);
+  box-shadow:
+    0 24px 56px rgba(10, 7, 4, 0.52),
+    inset 0 1px 0 rgba(255, 226, 168, 0.22),
+    inset 0 -10px 24px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow: hidden;
+  transition: box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.turntable-cabinet.drop-hover {
+  border-color: #ffe599;
+  box-shadow:
+    0 0 0 3px rgba(243, 210, 122, 0.45),
+    0 24px 60px rgba(198, 167, 94, 0.35),
+    inset 0 0 42px rgba(243, 210, 122, 0.16);
+}
+
+.turntable-drop-hint {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(243, 210, 122, 0.94);
+  color: #1f160e;
+  font-size: 0.78rem;
+  font-weight: 800;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+  z-index: 10;
+}
+
+.turntable-cabinet.drop-hover .turntable-drop-hint {
+  opacity: 1;
+}
+
+.turntable-deck {
+  position: relative;
+  width: 396px;
+  max-width: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 18px 72px 10px 10px;
+  min-height: 318px;
+}
+
+/* Brushed Metal Platter Ring (Locked 1:1 Circle at all window widths) */
+.turntable-platter {
+  width: min(272px, 100%);
+  aspect-ratio: 1 / 1;
+  height: auto;
+  flex-shrink: 0;
+  border-radius: 50%;
+  padding: 10px;
+  background: linear-gradient(145deg, #c9c3b8 0%, #6d665c 45%, #e2dacd 72%, #4a443c 100%);
+  box-shadow:
+    0 18px 36px rgba(0, 0, 0, 0.62),
+    inset 0 2px 4px rgba(255, 255, 255, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Classic Black Glossy Vinyl Disc */
+.vinyl-disc {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: #0d0d0f;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center center;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.08), 0 4px 14px rgba(0, 0, 0, 0.75);
+  animation: spinVinyl 6.5s linear infinite;
+  animation-play-state: paused;
+  will-change: transform;
+}
+
+.vinyl-disc.is-spinning {
+  animation-play-state: running;
+}
+
+.vinyl-disc.is-dropping {
+  animation: vinylDropIn 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vinyl-grooves {
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.03) 0px,
+    rgba(255, 255, 255, 0.03) 1px,
+    rgba(0, 0, 0, 0.32) 2px,
+    rgba(0, 0, 0, 0.32) 4px
+  );
+  pointer-events: none;
+}
+
+.vinyl-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 25deg,
+    transparent 0deg,
+    rgba(255, 232, 185, 0.16) 28deg,
+    transparent 62deg,
+    transparent 175deg,
+    rgba(255, 232, 185, 0.14) 208deg,
+    transparent 245deg
+  );
+  pointer-events: none;
+}
+
+.vinyl-center-label {
+  width: 98px;
+  height: 98px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 240, 195, 0.65);
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.35), 0 0 0 4px #141416;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px 8px;
+  z-index: 2;
+  color: #1f1407;
+}
+
+.vl-brand {
+  font-size: 0.5rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  opacity: 0.78;
+}
+
+.vl-title {
+  font-family: var(--font-serif);
+  font-size: 0.62rem;
+  line-height: 1.2;
+  margin: 3px 0 2px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.vl-artist {
+  font-size: 0.48rem;
+  opacity: 0.78;
+  max-width: 78px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vinyl-spindle {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #c8c0b4 55%, #4a453f 100%);
+  border: 1.5px solid #2b2722;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
+  z-index: 3;
+}
+
+/* Interactive Vintage Metallic Tonearm */
+.tonearm-base {
+  position: absolute;
+  right: 26px;
+  top: 26px;
+  width: 56px;
+  height: 240px;
+  z-index: 6;
+}
+
+.tonearm-pivot {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e7dfd1 0%, #8b8274 52%, #2f2a24 100%);
+  border: 2px solid #c6a75e;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.6);
+  position: relative;
+}
+
+.tonearm-rest {
+  position: absolute;
+  right: 12px;
+  top: 150px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #2b2620;
+  border: 2px solid #b59753;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+}
+
+.tonearm-assembly {
+  position: absolute;
+  left: 24px;
+  top: 26px;
+  width: 10px;
+  height: 196px;
+  transform-origin: 4px 2px;
+  transform: rotate(0deg);
+  transition: transform 0.55s cubic-bezier(0.25, 0.9, 0.3, 1);
+  cursor: grab;
+  touch-action: none;
+}
+
+.tonearm-assembly.dragging-arm {
+  transition: none;
+  cursor: grabbing;
+}
+
+.tonearm-assembly.on-disc {
+  transform: rotate(26deg);
+}
+
+.tonearm-counterweight {
+  position: absolute;
+  top: -22px;
+  left: -6px;
+  width: 20px;
+  height: 22px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #56514b, #d8d0c3, #4a453f);
+  border: 1px solid #2b2620;
+}
+
+.tonearm-rod {
+  position: absolute;
+  top: 4px;
+  left: 1px;
+  width: 7px;
+  height: 158px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6d665c 0%, #f5efe6 45%, #8a8175 100%);
+  box-shadow: 3px 6px 10px rgba(0, 0, 0, 0.55);
+}
+
+.tonearm-headshell {
+  position: absolute;
+  top: 154px;
+  left: -7px;
+  width: 22px;
+  height: 36px;
+  border-radius: 4px 4px 6px 6px;
+  background: linear-gradient(160deg, #2b2928, #111010);
+  border: 1.5px solid #c6a75e;
+  transform: rotate(18deg);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.65);
+}
+
+.tonearm-finger-lift {
+  position: absolute;
+  right: -12px;
+  top: 8px;
+  width: 13px;
+  height: 3px;
+  border-radius: 999px;
+  background: #e5c675;
+}
+
+.turntable-arm-caption {
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(243, 210, 122, 0.88);
+  margin-top: -6px;
+}
+
+/* Classic Brass Controls */
+.turntable-controls {
+  background: rgba(14, 9, 6, 0.58);
+  border: 1px solid rgba(198, 167, 94, 0.34);
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tc-now-playing strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: #f8f1e3;
+}
+
+.tc-now-playing span {
+  font-size: 0.78rem;
+  color: #d6ba7d;
+}
+
+.tc-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #e8dcc8;
+}
+
+.vinyl-slider {
+  flex: 1;
+  accent-color: #d9b25f;
+  cursor: pointer;
+}
+
+.vinyl-slider.vol {
+  width: 90px;
+  flex: none;
+}
+
+.tc-buttons-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tc-transport {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.vinyl-ctrl-btn {
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(198, 167, 94, 0.42);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f3ead8;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.vinyl-ctrl-btn:hover {
+  border-color: #f3d27a;
+  background: rgba(198, 167, 94, 0.18);
+}
+
+.vinyl-ctrl-btn.primary {
+  background: linear-gradient(135deg, #d7b25c, #b58d38);
+  color: #1c130a;
+  border-color: #ffe599;
+}
+
+.vinyl-ctrl-btn.active {
+  border-color: #f3d27a;
+  color: #ffe599;
+  background: rgba(198, 167, 94, 0.22);
+}
+
+.tc-volume {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #f3d27a;
+}
+
+/* Right: Wooden Vinyl Crate (Rổ Đĩa) */
+.vinyl-crate-panel {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.vinyl-crate-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.vinyl-crate-head h3 {
+  margin: 0 0 3px;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: var(--text);
+}
+
+.vinyl-crate-head p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.vinyl-crate-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  max-height: 455px;
+  padding-right: 4px;
+}
+
+.crate-record-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  border-radius: 15px;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.crate-record-item:hover {
+  border-color: var(--gold);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.crate-record-item.active {
+  border-color: var(--gold);
+  background: linear-gradient(135deg, rgba(198, 167, 94, 0.14), rgba(31, 42, 68, 0.06));
+}
+
+.crate-sleeve {
+  width: 54px;
+  height: 54px;
+  border-radius: 8px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(215, 184, 106, 0.55);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+  margin-right: 14px;
+}
+
+.crate-sleeve-emblem {
+  color: #f3d27a;
+  font-size: 1.15rem;
+  z-index: 2;
+}
+
+.crate-peek-disc {
+  position: absolute;
+  top: 4px;
+  right: -16px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #1f1f22 30%, #09090b 80%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: right 0.2s ease;
+  z-index: 1;
+}
+
+.crate-record-item:hover .crate-peek-disc {
+  right: -22px;
+}
+
+.crate-peek-label {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+
+.crate-record-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.crate-record-meta strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.crate-record-meta span {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.crate-record-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.crate-playing-tag {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(198, 167, 94, 0.2);
+  color: var(--gold-deep);
+  font-size: 0.7rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+[data-theme="dark"] .crate-playing-tag {
+  color: #ffe599;
+}
+
+.crate-drag-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.crate-del-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(239, 68, 68, 0.16);
+  color: #ef4444;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Floating 3D Ghost Disc while Dragging from Crate to Turntable */
+.vinyl-drag-ghost {
+  position: fixed;
+  width: 136px;
+  height: 136px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(1.06);
+  background: radial-gradient(circle, #18181b 20%, #09090b 85%);
+  border: 2px solid rgba(243, 210, 122, 0.75);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.58), 0 0 24px rgba(243, 210, 122, 0.35);
+  pointer-events: none;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vdg-grooves {
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, rgba(255, 255, 255, 0.04) 0 1px, transparent 2px 4px);
+}
+
+.vdg-label {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.5rem;
+  font-weight: 800;
+  color: #1f1407;
+  padding: 4px;
+  z-index: 2;
+}
+
+.vdg-hole {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #1f1a15;
+  border: 1.5px solid #e5c675;
+  z-index: 3;
+}
+
+@keyframes spinVinyl {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes vinylDropIn {
+  0%   { transform: scale(1.18) translateY(-18px); opacity: 0.65; }
+  70%  { transform: scale(0.97) translateY(2px); opacity: 1; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+@media (max-width: 960px) {
+  .vinyl-stage-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* =========================================================
+   UPGRADED VINYL VOLUME & SEEK CONTROLS
+   ========================================================= */
+.turntable-controls .tc-buttons-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.turntable-controls .tc-transport {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.turntable-controls .tc-volume {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(212, 168, 75, 0.28);
+  width: 100%;
+}
+
+.vinyl-vol-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid rgba(212, 168, 75, 0.42);
+  background: rgba(255, 248, 232, 0.09);
+  color: #f6e7c5;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+}
+
+.vinyl-vol-btn:hover {
+  background: rgba(212, 168, 75, 0.25);
+  border-color: #e4be6a;
+}
+
+.vinyl-vol-btn:active {
+  transform: scale(0.94);
+}
+
+.vinyl-vol-btn.mute {
+  font-size: 1.15rem;
+}
+
+.turntable-controls .vinyl-slider {
+  cursor: pointer;
+  height: 8px;
+}
+
+.turntable-controls .vinyl-slider.vol {
+  flex: 1;
+  width: auto;
+  min-width: 90px;
+}
+
+.vinyl-vol-pct {
+  min-width: 42px;
+  text-align: right;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #f3d282;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}

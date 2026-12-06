@@ -1,0 +1,40 @@
+{
+  "id": "elijah",
+  "name": "Ê-li",
+  "title": "Tiên Tri Lửa Trên Núi Cạt-mên",
+  "testament": "Cựu Ước",
+  "era": "Thế kỷ IX TCN · Triều Vua A-háp (Bắc Y-sơ-ra-ên)",
+  "image": "/content/characters/images/elijah.jpg",
+  "artCredit": "Giovanni Girolamo Savoldo (khoảng 1510) — Tiên tri Ê-li bên khe Kê-rít (National Gallery of Art)",
+  "summary": "Vị tiên tri người Thích-be can đảm đứng lên một mình chống lại sự thờ thần tượng Ba-anh dưới thời vua A-háp và hoàng hậu Giê-sa-bên, cầu nguyện cho lửa từ trời giáng xuống trên núi Cạt-mên và được Chúa cất lên trời trong cơn gió lốc.",
+  "keyVerseRef": "1 Các Vua 18:21",
+  "keyVerseText": "Các ngươi đi giẹo hai bên cho đến chừng nào? Nếu Giê-hô-va là Đức Chúa Trời, hãy theo Ngài!",
+  "scriptureRefs": [
+    "1 Các Vua 17–19",
+    "2 Các Vua 2:1-12",
+    "Gia-cơ 5:17-18",
+    "Ma-thi-ơ 17:1-3"
+  ],
+  "timeline": [
+    {
+      "period": "Khe Kê-rít & Thành Sa-rép-ta",
+      "detail": "Tuyên bố hạn hán 3 năm rưỡi theo lời Chúa; được quạ mang bánh thịt nuôi bên khe Kê-rít, rồi đến nhà bà góa Sa-rép-ta làm phép lạ bột và dầu không hề cạn, khiến con trai bà sống lại (1 Các Vua 17)."
+    },
+    {
+      "period": "Cuộc đối đầu trên núi Cạt-mên",
+      "detail": "Thách đấu 450 tiên tri Ba-anh; đổ 12 thùng nước ướt đẫm bàn thờ rồi cầu nguyện ngắn gọn đầy đức tin — lửa từ trời giáng xuống thiêu sạch của lễ, cả dân chúng sấp mình công nhận Đức Giê-hô-va (1 Các Vua 18)."
+    },
+    {
+      "period": "Tiếng êm dịu nhỏ nhẹ tại Hô-rếp",
+      "detail": "Sau thắng lợi lớn, ông kiệt sức và sợ hãi lời đe dọa của Giê-sa-bên. Tại núi Hô-rếp, Chúa không phán trong gió lớn, động đất hay lửa, mà qua 'một tiếng êm dịu nhỏ nhẹ' để nâng dậy ông (1 Các Vua 19:11-18)."
+    },
+    {
+      "period": "Xe lửa & Cơn gió lốc",
+      "detail": "Trao lại áo choàng sứ mạng cho môn đồ Ê-li-sê và được Đức Chúa Trời cất thẳng lên trời bằng xe lửa và ngựa lửa mà không trải qua sự chết (2 Các Vua 2:11)."
+    }
+  ],
+  "lessons": [
+    "Sách Gia-cơ 5:17 nhắc rằng 'Ê-li vốn là người yếu đuối như chúng ta', nhưng lời cầu nguyện sốt sắng của người công bình có quyền năng lớn.",
+    "Sau những trận chiến căng thẳng, tâm hồn cần yên lặng để lắng nghe tiếng êm dịu nhỏ nhẹ của Chúa."
+  ]
+}

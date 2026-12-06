@@ -1,0 +1,40 @@
+{
+  "id": "david",
+  "name": "Đa-vít",
+  "title": "Người Chăn Chiên, Thi Nhân",
+  "testament": "Cựu Ước",
+  "era": "Khoảng 1040–970 TCN · Vương Quốc Thống Nhất",
+  "image": "/content/characters/images/david.jpg",
+  "artCredit": "Caravaggio (1610) — Đa-vít và Gô-li-át (Galleria Borghese, Rome)",
+  "summary": "Con út của Y-sai tại Bết-lê-hem, được tiên tri Sa-mu-ên xức dầu từ khi còn chăn chiên. Ông đánh bại Gô-li-át bằng đức tin, thống nhất 12 chi phái Y-sơ-ra-ên, chọn Giê-ru-sa-lem làm kinh đô và sáng tác phần lớn sách Thi-thiên.",
+  "keyVerseRef": "1 Sa-mu-ên 16:7",
+  "keyVerseText": "Loài người xem bề ngoài, nhưng Đức Giê-hô-va nhìn thấy trong lòng.",
+  "scriptureRefs": [
+    "1 Sa-mu-ên 16–17",
+    "2 Sa-mu-ên 5–7",
+    "2 Sa-mu-ên 11–12",
+    "Thi-thiên 23 & 51"
+  ],
+  "timeline": [
+    {
+      "period": "Được xức dầu tại Bết-lê-hem",
+      "detail": "Tiên tri Sa-mu-ên bỏ qua 7 người anh cao lớn để xức dầu cho chàng chăn chiên út Đa-vít (1 Sa-mu-ên 16:11-13)."
+    },
+    {
+      "period": "Chiến thắng Gô-li-át tại trũng Ê-la",
+      "detail": "Không dùng áo giáp nặng nề, chỉ với 5 hòn đá cuội và dây trành, Đa-vít tiến ra nhân danh Đức Giê-hô-va vạn quân đánh hạ chiến binh khổng lồ người Phi-li-tin (1 Sa-mu-ên 17:45-50)."
+    },
+    {
+      "period": "Những năm tháng chạy trốn Sau-lơ",
+      "detail": "Bị vua Sau-lơ ghen ghét truy đuổi nhiều năm nhưng hai lần từ chối hãm hại đấng chịu xức dầu của Chúa (1 Sa-mu-ên 24 & 26)."
+    },
+    {
+      "period": "Vua Y-sơ-ra-ên & Giao ước đời đời",
+      "detail": "Trị vì 40 năm (7 năm tại Hếp-rôn, 33 năm tại Giê-ru-sa-lem), rước Hòm Giao Ước về Giê-ru-sa-lem và nhận lời hứa dòng dõi trị vì đời đời (2 Sa-mu-ên 7). Tuy nhiên, vì cuối đời ông đã cưới vợ ngoại bang và thờ thần tượng nên ông đã bỏ đạo."
+    }
+  ],
+  "lessons": [
+    "Dù là người ban đầu đẹp lòng ĐCT nhưng bởi sự u mê của bản thân mà ông đã bỏ đạo, bản thân của chúng ta cần tỉnh táo với mọi thứ xung quanh, hãy luôn suy ngẫm về Ngôi Lời của ĐCT để rửa sạch đi con người cũ của mình",
+    "Lời ngợi khen trong Thi-thiên là vũ khí thuộc linh giúp tâm hồn vững vàng giữa cả đỉnh vinh quang lẫn vực sâu hoạn nạn."
+  ]
+}

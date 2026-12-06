@@ -1,0 +1,205 @@
+===============================================================================
+HƯỚNG DẪN TẠO BỘ 60 ẢNH DÒNG THỜI GIAN TRÊN RECRAFT.AI (ĐỒNG BỘ STYLE CÂY THIỆN ÁC)
+===============================================================================
+
+BƯỚC 1 — THIẾT LẬP STYLE MẪU 1 LẦN DUY NHẤT TRÊN RECRAFT.AI:
+1. Mở https://www.recraft.ai và đăng nhập (có gói miễn phí mỗi ngày).
+2. Bấm "Create new project" -> chọn khung tỉ lệ vuông "1:1".
+3. Bấm chọn "Style" -> chọn "Vector illustration" (hoặc tải trực tiếp ảnh mẫu
+   CÂY THIỆN ÁC lên mục "Create style / Upload style reference" để khóa 100% nét
+   vẽ viền nâu mảnh + màu pastel dịu!).
+4. Không cần gõ chữ vào trong ảnh! Ứng dụng Đóng Ấn đã tự in tiêu đề IN HOA ĐẬM
+   bằng font tiếng Việt chuẩn ngay dưới mỗi thẻ để tránh lỗi font tiếng Việt.
+
+BƯỚC 2 — LƯU ẢNH VÀO THƯ MỤC:
+- Xuất file PNG (hoặc JPG), đặt ĐÚNG tên file từ tl01.png đến tl60.png
+- Bỏ vào thư mục: c:\Users\ADMIN\Downloads\BCBMCSDL\long-ghi-khac\content\timeline\images\
+  (Hoặc đặt cạnh DongAn.exe tại %LOCALAPPDATA%\DongAn\_internal\content\timeline\images\
+   hoặc %LOCALAPPDATA%\DongAn\content\timeline\images\)
+- App sẽ TỰ ĐỘNG NHẬN ảnh mới ngay lập tức!
+
+===============================================================================
+CÔNG THỨC PROMPT CHUẨN CHO RECRAFT.AI (ĐÃ SOẠN SẴN 60 SỰ KIỆN)
+===============================================================================
+
+[CỰU ƯỚC — 38 SỰ KIỆN]
+tl01.png (SÁNG TẠO TRỜI ĐẤT):
+Simple clean flat 2D storybook vector illustration of God creating earth sun moon stars oceans and lush green garden in light rays, thin dark brown outlines, soft muted pastel colors, centered on pure solid white background (#FFFFFF), no text, no letters, no border.
+
+tl02.png (CÂY THIỆN ÁC):
+Simple clean flat 2D storybook vector illustration of Adam and Eve standing beside the Tree of Knowledge of Good and Evil with a green serpent coiled on the trunk and two red apples, thin dark brown outlines, soft muted pastel colors, centered on pure solid white background (#FFFFFF), no text, no border.
+
+tl03.png (TÀU NÔ-Ê):
+Simple clean flat 2D storybook vector illustration of Noah wooden Ark floating calmly on gentle blue waves with pairs of animals peeking out and a soft pastel rainbow above, thin dark brown outlines, centered on pure solid white background (#FFFFFF), no text, no border.
+
+tl04.png (THÁP BA-BÊN):
+Simple clean flat 2D storybook vector illustration of ancient brick Tower of Babel spiraling upward toward fluffy clouds with scaffolding and tiny builders, thin dark brown outlines, soft muted pastel ochre and sky blue, pure solid white background (#FFFFFF), no text, no border.
+
+tl05.png (ÁP-RA-HAM RỜI U-RƠ):
+Simple clean flat 2D storybook vector illustration of bearded Abraham wearing simple robe walking with wooden staff and camel caravan across golden desert hills under starry sky hint, thin dark brown outlines, soft pastel tones, pure white background (#FFFFFF), no text.
+
+tl06.png (DÂNG Y-SÁC TRÊN NÚI):
+Simple clean flat 2D storybook vector illustration of stone altar on Mount Moriah with firewood, bearded Abraham looking up toward gentle light ray and a woolly ram caught in nearby thicket, thin dark brown outlines, soft pastel tones, pure white background (#FFFFFF), no text.
+
+tl07.png (CHIẾC THANG GIA-CỐP):
+Simple clean flat 2D storybook vector illustration of Jacob resting his head on a stone pillow dreaming of a golden ladder reaching into soft clouds with gentle white-winged angels ascending and descending, thin dark brown outlines, pastel tones, pure white background (#FFFFFF), no text.
+
+tl08.png (GIÔ-SÉP BỊ BÁN):
+Simple clean flat 2D storybook vector illustration of young Joseph wearing a colorful striped coat of many colors near a dry stone well with merchant camels in the background, thin dark brown outlines, soft pastel colors, pure solid white background (#FFFFFF), no text.
+
+tl09.png (GIÔ-SÉP LÀM TỂ TƯỚNG):
+Simple clean flat 2D storybook vector illustration of Joseph in Egyptian vizier golden collar standing calmly beside full grain storehouse baskets and stalks of golden wheat, thin dark brown outlines, soft muted pastel colors, pure white background (#FFFFFF), no text.
+
+tl10.png (MÔI-SE TRÊN SÔNG NIN):
+Simple clean flat 2D storybook vector illustration of woven reed basket with peaceful sleeping baby Moses floating gently among river reeds and lotus leaves on Nile river, thin dark brown outlines, soft sage green and river blue pastel colors, pure white background (#FFFFFF), no text.
+
+tl11.png (BỤI GAI CHÁY):
+Simple clean flat 2D storybook vector illustration of Moses kneeling barefoot with shepherd staff before a desert bush glowing with warm orange-gold flames that do not burn its green leaves, thin dark brown outlines, soft pastel colors, pure white background (#FFFFFF), no text.
+
+tl12.png (RẼ BIỂN ĐỎ):
+Simple clean flat 2D storybook vector illustration of bearded Moses raising wooden staff high parting tall curling blue walls of the Red Sea revealing a dry sandy path between them, thin dark brown outlines, soft pastel colors, pure solid white background (#FFFFFF), no text.
+
+tl13.png (MƯỜI ĐIỀU RĂN):
+Simple clean flat 2D storybook vector illustration of two rounded stone tablets of the Ten Commandments resting on mossy Sinai rock under gentle golden light rays, decorative Roman numeral lines only, no readable words, thin dark brown outlines, pure white background (#FFFFFF), no text.
+
+tl14.png (DỰNG ĐỀN TẠM):
+Simple clean flat 2D storybook vector illustration of the desert Tabernacle tent surrounded by white linen courtyard curtains, bronze altar, and pillar of cloud above, thin dark brown outlines, soft pastel earth tones, pure white background (#FFFFFF), no text.
+
+tl15.png (MƯỜI HAI THÁM TỬ):
+Simple clean flat 2D storybook vector illustration of two Israelite scouts carrying a wooden pole across their shoulders bearing a giant cluster of purple Canaan grapes and pomegranates, thin dark brown outlines, soft muted pastel colors, pure white background (#FFFFFF), no text.
+
+tl16.png (TƯỜNG GIÊ-RI-CÔ):
+Simple clean flat 2D storybook vector illustration of priests blowing curved ram horn trumpets beside crumbling ancient stone walls of Jericho and the Ark of the Covenant, thin dark brown outlines, soft pastel terracotta and ochre, pure white background (#FFFFFF), no text.
+
+tl17.png (NỮ QUAN XÉT ĐÊ-BÔ-RA):
+Simple clean flat 2D storybook vector illustration of wise judge Deborah in draped tunic seated calmly beneath a date palm tree advising Israelites, thin dark brown outlines, soft sage green and warm ochre pastel colors, pure white background (#FFFFFF), no text.
+
+tl18.png (300 QUÂN GHÊ-ĐÊ-ÔN):
+Simple clean flat 2D storybook vector illustration of Gideon and faithful soldiers holding glowing clay jars with torches and ram horns on a starry hillside, thin dark brown outlines, soft pastel amber and slate blue, pure white background (#FFFFFF), no text.
+
+tl19.png (RU-TƠ & BÔ-Ô):
+Simple clean flat 2D storybook vector illustration of Ruth kneeling gently in golden barley field gathering sheaves of wheat while kindly bearded Boaz watches nearby, thin dark brown outlines, soft pastel gold and green, pure white background (#FFFFFF), no text.
+
+tl20.png (SỨC MẠNH SAM-SÔN):
+Simple clean flat 2D storybook vector illustration of strong long-haired Samson pushing apart two massive carved stone temple pillars with determination, thin dark brown outlines, soft muted pastel sandstone colors, pure white background (#FFFFFF), no text.
+
+tl21.png (SA-MU-ÊN NGHE CHÚA GỌI):
+Simple clean flat 2D storybook vector illustration of young boy Samuel in white linen ephod sitting up beside a glowing bronze oil lamp in the Shiloh temple listening attentively, thin dark brown outlines, soft warm pastel glow, pure white background (#FFFFFF), no text.
+
+tl22.png (VUA SAU-LƠ ĐĂNG QUANG):
+Simple clean flat 2D storybook vector illustration of tall bearded King Saul wearing a simple golden crown and royal cloak holding a small horn of anointing oil, thin dark brown outlines, soft muted pastel colors, pure white background (#FFFFFF), no text.
+
+tl23.png (ĐA-VÍT & GÔ-LI-ÁT):
+Simple clean flat 2D storybook vector illustration of young shepherd David swinging a leather sling and smooth stone facing tall armored giant Goliath in the Valley of Elah, thin dark brown outlines, soft muted pastel colors, pure white background (#FFFFFF), no text.
+
+tl24.png (RƯỚC HÒM GIAO ƯỚC):
+Simple clean flat 2D storybook vector illustration of golden Ark of the Covenant carried on wooden poles by Levites with cheerful musicians playing harps and tambourines, thin dark brown outlines, soft pastel gold and cream, pure white background (#FFFFFF), no text.
+
+tl25.png (ĐỀN THỜ SA-LÔ-MÔN):
+Simple clean flat 2D storybook vector illustration of grand limestone Temple of Solomon with twin bronze pillars Jachin and Boaz and golden roof trim, thin dark brown outlines, soft pastel ivory and gold, pure solid white background (#FFFFFF), no text.
+
+tl26.png (CHIA ĐÔI VƯƠNG QUỐC):
+Simple clean flat 2D storybook vector illustration of a decorative royal scroll and crown gently split into two halves representing Northern Israel and Southern Judah, thin dark brown outlines, soft pastel terracotta and navy, pure white background (#FFFFFF), no text.
+
+tl27.png (Ê-LI TRÊN NÚI CẠT-MÊN):
+Simple clean flat 2D storybook vector illustration of stone altar of twelve rocks on Mount Carmel with bright vertical pillar of fire descending from heaven above prophet Elijah praying, thin dark brown outlines, soft pastel tones, pure white background (#FFFFFF), no text.
+
+tl28.png (XE LỬA CẤT Ê-LI):
+Simple clean flat 2D storybook vector illustration of radiant golden fiery chariot pulled by two luminous horses rising upward in a gentle golden whirlwind while a brown cloak falls below, thin dark brown outlines, soft pastel orange-gold, pure white background (#FFFFFF), no text.
+
+tl29.png (NA-A-MAN TẮM SÔNG):
+Simple clean flat 2D storybook vector illustration of Syrian commander Naaman wading chest-deep in gentle blue Jordan River ripples looking peacefully healed, thin dark brown outlines, soft muted pastel blues and greens, pure white background (#FFFFFF), no text.
+
+tl30.png (GIÔ-NA TRONG BỤNG CÁ):
+Simple clean flat 2D storybook vector illustration of gentle large blue-gray whale fish swimming in soft ocean waves with prophet Jonah praying inside a glowing cutout silhouette, thin dark brown outlines, soft pastel ocean colors, pure white background (#FFFFFF), no text.
+
+tl31.png (Ê-SAI ĐƯỢC KÊU GỌI):
+Simple clean flat 2D storybook vector illustration of six-winged seraph angel holding tongs with a glowing ember gently near prophet Isaiah beside golden temple altar smoke, thin dark brown outlines, soft muted pastel gold and white, pure white background (#FFFFFF), no text.
+
+tl32.png (VUA GIÔ-SI-A CẢI CÁCH):
+Simple clean flat 2D storybook vector illustration of young King Josiah standing by temple steps holding open an unrolled ancient parchment scroll of the Law with bright lantern light, thin dark brown outlines, soft pastel ochre, pure white background (#FFFFFF), no text.
+
+tl33.png (LƯU ĐÀY BA-BY-LÔN):
+Simple clean flat 2D storybook vector illustration of weeping willow tree beside Babylon river with silent wooden harps hanging on branches and distant mudbrick city walls, thin dark brown outlines, soft muted pastel tones, pure white background (#FFFFFF), no text.
+
+tl34.png (LÒ LỬA HỰC):
+Simple clean flat 2D storybook vector illustration of three young men in tunics and a fourth radiant angelic figure standing completely unharmed inside warm arching furnace flames, thin dark brown outlines, soft pastel amber, pure white background (#FFFFFF), no text.
+
+tl35.png (HANG SƯ TỬ ĐA-NI-ÊN):
+Simple clean flat 2D storybook vector illustration of Daniel kneeling serenely in prayer inside a rocky den surrounded by three calm sleeping lions under a shaft of moonlight, thin dark brown outlines, soft muted pastel tones, pure white background (#FFFFFF), no text.
+
+tl36.png (HOÀNG HẬU Ê-XƠ-TÊ):
+Simple clean flat 2D storybook vector illustration of courageous Queen Esther in pastel royal gown and golden diadem extending her hand toward a king golden scepter in Persian palace arch, thin dark brown outlines, soft pastel rose and gold, pure white background (#FFFFFF), no text.
+
+tl37.png (XÂY LẠI ĐỀN THỜ):
+Simple clean flat 2D storybook vector illustration of returning builders laying clean white foundation stones of the Second Temple with joyful silver trumpets and olive branches, thin dark brown outlines, soft pastel colors, pure white background (#FFFFFF), no text.
+
+tl38.png (TƯỜNG THÀNH NÊ-HÊ-MI):
+Simple clean flat 2D storybook vector illustration of Nehemiah and faithful Jewish builders rebuilding Jerusalem stone wall holding a mason trowel in one hand and wooden spear in the other, thin dark brown outlines, soft muted pastel tones, pure white background (#FFFFFF), no text.
+
+[TÂN ƯỚC — 22 SỰ KIỆN]
+tl39.png (THIÊN SỨ BÁO TIN MA-RI):
+Simple clean flat 2D storybook vector illustration of gentle winged angel Gabriel holding white lily bowing slightly before humble young Mary in a peaceful Nazareth stone room, thin dark brown outlines, soft pastel blue and cream, pure white background (#FFFFFF), no text.
+
+tl40.png (GIÁNG SINH BẾT-LÊ-HEM):
+Simple clean flat 2D storybook vector illustration of warm wooden Nativity stable with baby Jesus sleeping in hay manger, Mary and Joseph kneeling softly, a lamb, and bright golden star above, thin dark brown outlines, soft pastel tones, pure white background (#FFFFFF), no text.
+
+tl41.png (BÁP-TÊM SÔNG GIÔ-ĐANH):
+Simple clean flat 2D storybook vector illustration of John the Baptist baptizing Jesus standing in calm Jordan River water with a pure white dove descending inside golden light rays, thin dark brown outlines, soft pastel colors, pure white background (#FFFFFF), no text.
+
+tl42.png (CÁM DỖ NƠI ĐỒNG VẮNG):
+Simple clean flat 2D storybook vector illustration of Jesus standing peacefully on quiet rocky Judean wilderness hill holding an open scroll while bread stones rest untouched on sand, thin dark brown outlines, soft muted pastel desert tones, pure white background (#FFFFFF), no text.
+
+tl43.png (TIỆC CƯỚI CA-NA):
+Simple clean flat 2D storybook vector illustration of six tall terracotta water jars lined neatly on stone floor pouring clear water turning into rich ruby wine at Cana wedding feast, thin dark brown outlines, soft pastel tones, pure white background (#FFFFFF), no text.
+
+tl44.png (BÀI GIẢNG TRÊN NÚI):
+Simple clean flat 2D storybook vector illustration of Jesus seated peacefully on green grassy hillside beside wildflowers and birds teaching gathered attentive listeners below, thin dark brown outlines, soft pastel green and sky blue, pure white background (#FFFFFF), no text.
+
+tl45.png (DẸP YÊN BÃO TỐ):
+Simple clean flat 2D storybook vector illustration of wooden fishing boat on Sea of Galilee with Jesus standing calmly raising His hand as stormy waves settle into peaceful ripples, thin dark brown outlines, soft pastel navy and teal, pure white background (#FFFFFF), no text.
+
+tl46.png (NĂM BÁNH HAI CÁ):
+Simple clean flat 2D storybook vector illustration of woven wicker basket holding five round golden barley loaves and two silver-blue fish surrounded by twelve smaller baskets on green grass, thin dark brown outlines, soft pastel tones, pure white background (#FFFFFF), no text.
+
+tl47.png (HÓA HÌNH TRÊN NÚI):
+Simple clean flat 2D storybook vector illustration of Jesus on misty mountaintop glowing in radiant white robes flanked softly by Moses holding tablets and Elijah in prophetic mantle, thin dark brown outlines, soft pastel gold and white, pure white background (#FFFFFF), no text.
+
+tl48.png (LA-XA-RƠ SỐNG LẠI):
+Simple clean flat 2D storybook vector illustration of hillside stone tomb with heavy round stone rolled open and Lazarus stepping gently out into warm sunlight beside grateful sisters, thin dark brown outlines, soft pastel tones, pure white background (#FFFFFF), no text.
+
+tl49.png (VÀO THÀNH GIÊ-RU-SA-LEM):
+Simple clean flat 2D storybook vector illustration of Jesus riding gently on a small brown donkey colt over green palm branches and draped cloaks leading toward Jerusalem stone gate, thin dark brown outlines, soft pastel colors, pure white background (#FFFFFF), no text.
+
+tl50.png (BỮA TIỆC LY & CHÉN MỚI):
+Simple clean flat 2D storybook vector illustration of simple wooden upper-room table covered with warm linen cloth, broken unleavened bread loaf, golden chalice cup, and soft glowing oil lamp, thin dark brown outlines, soft pastel tones, pure white background (#FFFFFF), no text.
+
+tl51.png (THẬP TỰ GIÁ GÔ-GÔ-THA):
+Simple clean flat 2D storybook vector illustration of three simple wooden crosses standing on gentle hilltop silhouette at twilight with soft golden rays breaking behind the central cross, thin dark brown outlines, soft pastel dusk tones, pure white background (#FFFFFF), no text.
+
+tl52.png (PHỤC SINH MỘ TRỐNG):
+Simple clean flat 2D storybook vector illustration of sunlit garden stone tomb with giant stone rolled away revealing empty interior, neatly folded white linen cloths, and blooming spring lilies, thin dark brown outlines, soft pastel tones, pure white background (#FFFFFF), no text.
+
+tl53.png (CHÚA THĂNG THIÊN):
+Simple clean flat 2D storybook vector illustration of Mount of Olives hilltop with joyful disciples looking upward toward soft golden clouds illuminated by gentle upward light rays, thin dark brown outlines, soft pastel sky blue and gold, pure white background (#FFFFFF), no text.
+
+tl54.png (LỄ NGŨ TUẦN):
+Simple clean flat 2D storybook vector illustration of small warm tongues of golden flame floating gently downward over twelve gathered disciples praying together in an upper room, thin dark brown outlines, soft pastel amber and cream, pure white background (#FFFFFF), no text.
+
+tl55.png (Ê-TIÊN TUẪN ĐẠO):
+Simple clean flat 2D storybook vector illustration of Stephen kneeling peacefully looking upward into an open golden sky with soft glowing light rays above stony ground, thin dark brown outlines, soft muted pastel tones, pure white background (#FFFFFF), no text.
+
+tl56.png (ÁNH SÁNG ĐƯỜNG ĐA-MÁCH):
+Simple clean flat 2D storybook vector illustration of Saul kneeling amazed beside sandy road to Damascus bathed in a pure bright beam of golden light shining from clouds above, thin dark brown outlines, soft pastel tones, pure white background (#FFFFFF), no text.
+
+tl57.png (TIN LÀNH CHO DÂN NGOẠI):
+Simple clean flat 2D storybook vector illustration of Apostle Peter warmly greeting Roman centurion Cornelius and his household in a peaceful Caesarea courtyard with open scroll, thin dark brown outlines, soft pastel tones, pure white background (#FFFFFF), no text.
+
+tl58.png (PHI-E-RƠ RA KHỎI TÙ):
+Simple clean flat 2D storybook vector illustration of luminous angel gently guiding Peter out past open iron prison gate as broken iron chains lie quietly on stone floor, thin dark brown outlines, soft pastel moonlight tones, pure white background (#FFFFFF), no text.
+
+tl59.png (CA NGỢI GIỮA NGỤC PHI-LÍP):
+Simple clean flat 2D storybook vector illustration of Paul and Silas sitting joyfully singing praise beside an open prison cell door with glowing lantern light and freed chains, thin dark brown outlines, soft muted pastel colors, pure white background (#FFFFFF), no text.
+
+tl60.png (KHẢI-HUYỀN ĐẢO BÁT-MÔ):
+Simple clean flat 2D storybook vector illustration of elderly Apostle John sitting on rocky Patmos island overlooking sea beside radiant vision of golden lampstands and crystal New Jerusalem, thin dark brown outlines, soft pastel gold and sea blue, pure white background (#FFFFFF), no text.

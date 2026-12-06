@@ -1,0 +1,39 @@
+{
+  "id": "esther",
+  "name": "Ê-xơ-tê",
+  "title": "Hoàng Hậu Can Đảm Giải Cứu Cả Dân Tộc",
+  "testament": "Cựu Ước",
+  "era": "Khoảng 483–473 TCN · Đế Quốc Ba Tư (Vua A-suê-ru)",
+  "image": "/content/characters/images/esther.jpg",
+  "artCredit": "Sir John Everett Millais (1865) — Hoàng hậu Ê-xơ-tê (Esther)",
+  "summary": "Cô gái Do Thái mồ côi tên Ha-đa-sa được anh họ Mạc-đô-chê nuôi dưỡng, trở thành Hoàng hậu đế quốc Ba Tư. Khi tể tướng Ha-man lập mưu tận diệt người Do Thái, bà chấp nhận hy sinh tính mạng để vào yết kiến vua và giải cứu cả dân tộc.",
+  "keyVerseRef": "Ê-xơ-tê 4:14",
+  "keyVerseText": "Nào ai biết rằng chẳng phải vì cớ cơ hội hiện lúc nầy mà bà được lên ngôi hoàng hậu sao?",
+  "scriptureRefs": [
+    "Ê-xơ-tê 2",
+    "Ê-xơ-tê 4:13-16",
+    "Ê-xơ-tê 7–9"
+  ],
+  "timeline": [
+    {
+      "period": "Trở thành Hoàng hậu tại Su-sơ",
+      "detail": "Giữ kín gốc gác Do Thái theo lời dặn của Mạc-đô-chê, chiếm được ơn trước mặt mọi người và được vua A-suê-ru đội mão triều thiên (Ê-xơ-tê 2:15-17)."
+    },
+    {
+      "period": "Âm mưu diệt chủng của Ha-man",
+      "detail": "Ha-man tức giận vì Mạc-đô-chê không chịu quỳ lạy mình, bèn xin chiếu chỉ vua tiêu diệt toàn bộ dân Do Thái khắp 127 tỉnh trong đế quốc (Ê-xơ-tê 3)."
+    },
+    {
+      "period": "Ba ngày kiêng ăn & 'Nếu tôi phải chết thì tôi chết'",
+      "detail": "Kêu gọi toàn dân Do Thái tại Su-sơ kiêng ăn cầu nguyện 3 ngày đêm, rồi can đảm bước vào sân trong yết kiến vua dù không được triệu đến — hành động có thể bị xử tử theo luật Ba Tư (Ê-xơ-tê 4:16 – 5:2)."
+    },
+    {
+      "period": "Đảo ngược tình thế & Lễ Pu-rim",
+      "detail": "Vạch trần mưu ác của Ha-man trong bữa tiệc, giúp dân Do Thái được phép tự vệ và chiến thắng; từ đó lập nên Lễ Pu-rim ghi nhớ sự giải cứu kỳ diệu của Chúa (Ê-xơ-tê 7–9)."
+    }
+  ],
+  "lessons": [
+    "Sách Ê-xơ-tê không nhắc trực tiếp danh Đức Chúa Trời một lần nào, nhưng từng 'trùng hợp' lịch sử đều cho thấy bàn tay quan phòng thầm lặng của Ngài.",
+    "Địa vị và ảnh hưởng Chúa ban không chỉ để hưởng thụ an toàn, mà để lên tiếng bảo vệ lẽ phải đúng thời điểm."
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "daniel",
+  "name": "Đa-ni-ên",
+  "title": "Bậc Chính Khách Trung Tín Giữa Đế Quốc Ba-by-lôn",
+  "testament": "Cựu Ước",
+  "era": "Khoảng 605–536 TCN · Thời Lưu Đày Ba-by-lôn & Ba Tư",
+  "image": "/content/characters/images/daniel.jpg",
+  "artCredit": "Sir Peter Paul Rubens (khoảng 1614–1616) — Đa-ni-ên trong hang sư tử (National Gallery of Art)",
+  "summary": "Chàng thanh niên hoàng tộc Giu-đa bị bắt làm phu tù sang Ba-by-lôn nhưng giữ trọn sự tinh sạch, trung tín cầu nguyện ba lần mỗi ngày, phụng sự qua nhiều triều đại vua ngoại bang và được Chúa gìn giữ bình an giữa hang sư tử.",
+  "keyVerseRef": "Đa-ni-ên 1:8",
+  "keyVerseText": "Đa-ni-ên quyết định trong lòng không chịu ô uế bởi đồ ăn ngon của vua và rượu vua uống.",
+  "scriptureRefs": [
+    "Đa-ni-ên 1–2",
+    "Đa-ni-ên 5–6",
+    "Đa-ni-ên 9"
+  ],
+  "timeline": [
+    {
+      "period": "Quyết định tại cung đình Ba-by-lôn",
+      "detail": "Bị đưa sang Ba-by-lôn năm 605 TCN cùng Ha-na-nia, Mi-sa-ên và A-xa-ria; giữ mình thanh sạch và được Chúa ban trí khôn vượt trội gấp 10 lần các bác sĩ trong nước (Đa-ni-ên 1)."
+    },
+    {
+      "period": "Giải mộng pho tượng bốn đế quốc",
+      "detail": "Cầu nguyện xin sự mặc khải từ Đức Chúa Trời để thuật lại và giải nghĩa giấc mơ pho tượng cho vua Nê-bu-cát-nết-sa, bày tỏ vương quốc đời đời của Đức Chúa Trời (Đa-ni-ên 2)."
+    },
+    {
+      "period": "Chữ viết trên vách tường",
+      "detail": "Giải nghĩa dòng chữ 'Mê-nê, Mê-nê, Tê-kên, U-phác-sin' trong đêm đế quốc Ba-by-lôn sụp đổ trước quân Mê-đi Ba Tư năm 539 TCN (Đa-ni-ên 5)."
+    },
+    {
+      "period": "Hang sư tử dưới triều vua Đa-ri-út",
+      "detail": "Dù bị ghen ghét lập mưu cấm cầu nguyện trong 30 ngày, ông vẫn mở cửa sổ hướng về Giê-ru-sa-lem quỳ gối cầu nguyện 3 lần mỗi ngày. Thiên sứ Chúa bịt miệng sư tử, giữ ông hoàn toàn vô sự (Đa-ni-ên 6)."
+    }
+  ],
+  "lessons": [
+    "Bản lĩnh đức tin được hình thành từ những quyết định nhỏ mỗi ngày (chế độ ăn, nếp cầu nguyện đều đặn) trước khi thử thách lớn ập đến.",
+    "Người sống thanh liêm và xuất sắc trong công việc đời thường trở thành chứng nhân sáng rực giữa môi trường ngoại đạo."
+  ]
+}

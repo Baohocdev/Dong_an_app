@@ -1,0 +1,41 @@
+{
+  "id": "paul",
+  "name": "Phao-lô (Sau-lơ thành Tạt-sơ)",
+  "title": "Sứ Đồ Cho Dân Ngoại & Tác Giả 13 Thư Tín Tân Ước",
+  "testament": "Tân Ước",
+  "era": "Khoảng năm 5–67 SCN · Công-vụ Các Sứ Đồ & Các Thư Tín",
+  "image": "/content/characters/images/paul.jpg",
+  "artCredit": "Bích họa cổ thế kỷ VI tại hang Thánh Phao-lô ở Ê-phê-sô (Thổ Nhĩ Kỳ)",
+  "summary": "Học giả Pha-ri-si uyên bác từng bắt bớ dữ dội Hội Thánh đầu tiên, được biến đổi hoàn toàn khi gặp Đấng Christ phục sinh trên đường Đa-mách. Ông thực hiện ba hành trình truyền giáo vĩ đại khắp Địa Trung Hải và viết 13 thư tín định hình thần học Cơ Đốc.",
+  "keyVerseRef": "Phi-líp 4:13",
+  "keyVerseText": "Tôi làm được mọi sự nhờ Đấng ban thêm sức cho tôi.",
+  "scriptureRefs": [
+    "Công-vụ 9:1-19",
+    "Công-vụ 13–28",
+    "2 Cô-rinh-tô 11:23-28",
+    "Phi-líp 3:7-14",
+    "2 Ti-mô-thê 4:7-8"
+  ],
+  "timeline": [
+    {
+      "period": "Biến cố trên đường Đa-mách",
+      "detail": "Khi đang mang giấy phép đi bắt tín đồ Cơ Đốc, ánh sáng chói lòa từ trời chiếu quanh ông và tiếng Chúa Giê-xu phán: 'Hỡi Sau-lơ, sao ngươi bắt bớ ta?' — cuộc đời ông rẽ sang trang mới (Công-vụ 9:1-19)."
+    },
+    {
+      "period": "Ba hành trình truyền giáo khắp Đế quốc La Mã",
+      "detail": "Đi hàng chục nghìn cây số qua Tiểu Á, Hy Lạp, Ma-xê-đoan; lập nhiều Hội Thánh tại Phi-líp, Tê-sa-lô-ni-ca, Cô-rinh-tô, Ê-phê-sô dù trải qua đòn roi, ném đá và đắm tàu (Công-vụ 13–21)."
+    },
+    {
+      "period": "Những thư tín viết từ trong xiềng xích",
+      "detail": "Ngay cả khi bị giam tại La Mã, ông vẫn viết những thư tín tràn đầy niềm vui và hy vọng như Ê-phê-sô, Phi-líp, Cô-lô-se, Phi-lê-môn, khẳng định 'Lời Đức Chúa Trời chẳng hề bị trói buộc' (2 Ti-mô-thê 2:9)."
+    },
+    {
+      "period": "Chạy trọn cuộc đua đức tin",
+      "detail": "Trước khi tuẫn đạo tại La Mã khoảng năm 64–67 SCN, ông để lại di chúc đức tin bất hủ: 'Ta đã đánh trận tốt lành, đã xong sự chạy, đã giữ được đức tin' (2 Ti-mô-thê 4:7)."
+    }
+  ],
+  "lessons": [
+    "Không có quá khứ nào quá xa cách để ân điển Đức Chúa Trời không thể biến đổi và sử dụng cho vinh hiển Ngài.",
+    "Niềm vui và sự bình an thật không phụ thuộc vào hoàn cảnh bên ngoài, mà neo chặt trong Đấng Christ."
+  ]
+}

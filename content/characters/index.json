@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "characters": [
+    {
+      "id": "moses",
+      "file": "moses.json",
+      "name": "Môi-se",
+      "title": "Người Giải Phóng & Nhà Lập Pháp Của Y-sơ-ra-ên",
+      "testament": "Cựu Ước",
+      "era": "Thế kỷ XV–XIII TCN · Thời Xuất Ê-díp-tô",
+      "image": "/content/characters/images/moses.jpg",
+      "artCredit": "Rembrandt van Rijn (1659) — Môi-se và hai bảng Luật pháp (Gemäldegalerie, Berlin)",
+      "summary": "Từ đứa trẻ Hê-bơ-rơ được cứu trên sông Nin, lớn lên trong cung điện Pha-ra-ôn, đến người chăn chiên 40 năm nơi đồng vắng Ma-đi-an rồi được Đức Chúa Trời kêu gọi dẫn dân Y-sơ-ra-ên ra khỏi ách nô lệ Ai Cập."
+    },
+    {
+      "id": "joseph",
+      "file": "joseph.json",
+      "name": "Giô-sép",
+      "title": "Từ Hố Sâu & Nhà Tù Đến Tể Tướng Ai Cập",
+      "testament": "Cựu Ước",
+      "era": "Thời Các Tổ Phụ · Sáng-thế Ký 37–50",
+      "image": "/content/characters/images/joseph.jpg",
+      "artCredit": "Sir Lawrence Alma-Tadema (1874) — Giô-sép cai quản kho lẫm Pha-ra-ôn",
+      "summary": "Con trai yêu dấu của Gia-cốp bị chính các anh mình ghen ghét bán làm nô lệ sang Ai Cập, chịu oan ức trong ngục tối nhưng vẫn giữ trọn đức tin và sự thanh sạch, cuối cùng trở thành Tể tướng cứu sống cả gia đình trong 7 năm đói kém."
+    },
+    {
+      "id": "david",
+      "file": "david.json",
+      "name": "Đa-vít",
+      "title": "Người Chăn Chiên, Thi Nhân & Vị Vua Hợp Lòng Chúa",
+      "testament": "Cựu Ước",
+      "era": "Khoảng 1040–970 TCN · Vương Quốc Thống Nhất",
+      "image": "/content/characters/images/david.jpg",
+      "artCredit": "Caravaggio (1610) — Đa-vít và Gô-li-át (Galleria Borghese, Rome)",
+      "summary": "Con út của Y-sai tại Bết-lê-hem, được tiên tri Sa-mu-ên xức dầu từ khi còn chăn chiên. Ông đánh bại Gô-li-át bằng đức tin, thống nhất 12 chi phái Y-sơ-ra-ên, chọn Giê-ru-sa-lem làm kinh đô và sáng tác phần lớn sách Thi-thiên."
+    },
+    {
+      "id": "elijah",
+      "file": "elijah.json",
+      "name": "Ê-li",
+      "title": "Tiên Tri Lửa Trên Núi Cạt-mên",
+      "testament": "Cựu Ước",
+      "era": "Thế kỷ IX TCN · Triều Vua A-háp (Bắc Y-sơ-ra-ên)",
+      "image": "/content/characters/images/elijah.jpg",
+      "artCredit": "Giovanni Girolamo Savoldo (khoảng 1510) — Tiên tri Ê-li bên khe Kê-rít (National Gallery of Art)",
+      "summary": "Vị tiên tri người Thích-be can đảm đứng lên một mình chống lại sự thờ thần tượng Ba-anh dưới thời vua A-háp và hoàng hậu Giê-sa-bên, cầu nguyện cho lửa từ trời giáng xuống trên núi Cạt-mên và được Chúa cất lên trời trong cơn gió lốc."
+    },
+    {
+      "id": "daniel",
+      "file": "daniel.json",
+      "name": "Đa-ni-ên",
+      "title": "Bậc Chính Khách Trung Tín Giữa Đế Quốc Ba-by-lôn",
+      "testament": "Cựu Ước",
+      "era": "Khoảng 605–536 TCN · Thời Lưu Đày Ba-by-lôn & Ba Tư",
+      "image": "/content/characters/images/daniel.jpg",
+      "artCredit": "Sir Peter Paul Rubens (khoảng 1614–1616) — Đa-ni-ên trong hang sư tử (National Gallery of Art)",
+      "summary": "Chàng thanh niên hoàng tộc Giu-đa bị bắt làm phu tù sang Ba-by-lôn nhưng giữ trọn sự tinh sạch, trung tín cầu nguyện ba lần mỗi ngày, phụng sự qua nhiều triều đại vua ngoại bang và được Chúa gìn giữ bình an giữa hang sư tử."
+    },
+    {
+      "id": "esther",
+      "file": "esther.json",
+      "name": "Ê-xơ-tê",
+      "title": "Hoàng Hậu Can Đảm Giải Cứu Cả Dân Tộc",
+      "testament": "Cựu Ước",
+      "era": "Khoảng 483–473 TCN · Đế Quốc Ba Tư (Vua A-suê-ru)",
+      "image": "/content/characters/images/esther.jpg",
+      "artCredit": "Sir John Everett Millais (1865) — Hoàng hậu Ê-xơ-tê (Esther)",
+      "summary": "Cô gái Do Thái mồ côi tên Ha-đa-sa được anh họ Mạc-đô-chê nuôi dưỡng, trở thành Hoàng hậu đế quốc Ba Tư. Khi tể tướng Ha-man lập mưu tận diệt người Do Thái, bà chấp nhận hy sinh tính mạng để vào yết kiến vua và giải cứu cả dân tộc."
+    },
+    {
+      "id": "peter",
+      "file": "peter.json",
+      "name": "Phi-e-rơ (Si-môn)",
+      "title": "Người Đánh Cá Trở Thành Trụ Cột Hội Thánh Đầu Tiên",
+      "testament": "Tân Ước",
+      "era": "Thế kỷ I SCN · Các Sách Phúc Âm & Công-vụ Các Sứ Đồ",
+      "image": "/content/characters/images/peter.jpg",
+      "artCredit": "Tranh cổ điển Thánh Phi-e-rơ — Biểu tượng sứ đồ tiên phong của Hội Thánh đầu tiên",
+      "summary": "Người đánh cá bộc trực vùng Ga-li-lê được Chúa Giê-xu gọi đi theo và đổi tên thành Phi-e-rơ ('Đá'). Từng vấp ngã chối Chúa ba lần trong đêm thương khó, nhưng được Đấng Phục Sinh phục hồi bằng tình yêu thương và trở thành nhà giảng đạo đầy quyền năng trong ngày Lễ Ngũ Tuần."
+    },
+    {
+      "id": "paul",
+      "file": "paul.json",
+      "name": "Phao-lô (Sau-lơ thành Tạt-sơ)",
+      "title": "Sứ Đồ Cho Dân Ngoại & Tác Giả 13 Thư Tín Tân Ước",
+      "testament": "Tân Ước",
+      "era": "Khoảng năm 5–67 SCN · Công-vụ Các Sứ Đồ & Các Thư Tín",
+      "image": "/content/characters/images/paul.jpg",
+      "artCredit": "Bích họa cổ thế kỷ VI tại hang Thánh Phao-lô ở Ê-phê-sô (Thổ Nhĩ Kỳ)",
+      "summary": "Học giả Pha-ri-si uyên bác từng bắt bớ dữ dội Hội Thánh đầu tiên, được biến đổi hoàn toàn khi gặp Đấng Christ phục sinh trên đường Đa-mách. Ông thực hiện ba hành trình truyền giáo vĩ đại khắp Địa Trung Hải và viết 13 thư tín định hình thần học Cơ Đốc."
+    }
+  ]
+}

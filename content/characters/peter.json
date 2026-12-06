@@ -1,0 +1,41 @@
+{
+  "id": "peter",
+  "name": "Phi-e-rơ (Si-môn)",
+  "title": "Người Đánh Cá Trở Thành Trụ Cột Hội Thánh Đầu Tiên",
+  "testament": "Tân Ước",
+  "era": "Thế kỷ I SCN · Các Sách Phúc Âm & Công-vụ Các Sứ Đồ",
+  "image": "/content/characters/images/peter.jpg",
+  "artCredit": "Tranh cổ điển Thánh Phi-e-rơ — Biểu tượng sứ đồ tiên phong của Hội Thánh đầu tiên",
+  "summary": "Người đánh cá bộc trực vùng Ga-li-lê được Chúa Giê-xu gọi đi theo và đổi tên thành Phi-e-rơ ('Đá'). Từng vấp ngã chối Chúa ba lần trong đêm thương khó, nhưng được Đấng Phục Sinh phục hồi bằng tình yêu thương và trở thành nhà giảng đạo đầy quyền năng trong ngày Lễ Ngũ Tuần.",
+  "keyVerseRef": "Ma-thi-ơ 16:16",
+  "keyVerseText": "Si-môn Phi-e-rơ thưa rằng: Chúa là Đấng Christ, Con Đức Chúa Trời hằng sống.",
+  "scriptureRefs": [
+    "Ma-thi-ơ 14:28-31",
+    "Ma-thi-ơ 16:15-18",
+    "Giăng 21:15-19",
+    "Công-vụ 2 & 10",
+    "1 & 2 Phi-e-rơ"
+  ],
+  "timeline": [
+    {
+      "period": "Bỏ lưới theo Chúa tại biển Ga-li-lê",
+      "detail": "Chứng kiến mẻ cá lạ lùng và lập tức bỏ thuyền lưới đi theo Chúa Giê-xu để trở thành 'tay đánh lưới người' (Lu-ca 5:1-11)."
+    },
+    {
+      "period": "Bước đi trên mặt nước & Lời tuyên xưng",
+      "detail": "Dám bước ra khỏi thuyền đi trên sóng đến với Chúa (Ma-thi-ơ 14:29), và là người đầu tiên tuyên xưng Chúa Giê-xu là Đấng Christ, Con Đức Chúa Trời hằng sống (Ma-thi-ơ 16:16)."
+    },
+    {
+      "period": "Chối Chúa & Được phục hồi bên bờ biển",
+      "detail": "Yếu đuối chối Chúa ba lần trước khi gà gáy rồi khóc lóc đắng cay (Lu-ca 22:54-62). Sau khi sống lại, Chúa Giê-xu hỏi ông ba lần 'Ngươi yêu ta chăng?' và trao lại sứ mạng chăn dắt bầy chiên (Giăng 21:15-17)."
+    },
+    {
+      "period": "Lễ Ngũ Tuần & Mở cửa cho dân ngoại",
+      "detail": "Được đầy dẫy Đức Thánh Linh, giảng một bài khiến 3.000 người tin nhận Chúa (Công-vụ 2:41); sau đó đem Tin Lành đến nhà đội trưởng Cọt-nây, mở cánh cửa cứu rỗi cho dân ngoại (Công-vụ 10)."
+    }
+  ],
+  "lessons": [
+    "Ân điển phục hồi của Chúa Giê-xu luôn lớn hơn sự vấp ngã và mặc cảm tội lỗi của con người.",
+    "Sức mạnh phục vụ không đến từ tính khí nóng nảy tự nhiên, mà từ sự biến đổi của Đức Thánh Linh."
+  ]
+}

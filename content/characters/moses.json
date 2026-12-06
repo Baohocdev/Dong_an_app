@@ -1,0 +1,40 @@
+{
+  "id": "moses",
+  "name": "Môi-se",
+  "title": "Người Giải Phóng & Nhà Lập Pháp Của Y-sơ-ra-ên",
+  "testament": "Cựu Ước",
+  "era": "Thế kỷ XV–XIII TCN · Thời Xuất Ê-díp-tô",
+  "image": "/content/characters/images/moses.jpg",
+  "artCredit": "Rembrandt van Rijn (1659) — Môi-se và hai bảng Luật pháp (Gemäldegalerie, Berlin)",
+  "summary": "Từ đứa trẻ Hê-bơ-rơ được cứu trên sông Nin, lớn lên trong cung điện Pha-ra-ôn, đến người chăn chiên 40 năm nơi đồng vắng Ma-đi-an rồi được Đức Chúa Trời kêu gọi dẫn dân Y-sơ-ra-ên ra khỏi ách nô lệ Ai Cập.",
+  "keyVerseRef": "Phục-truyền Luật-lệ Ký 34:10",
+  "keyVerseText": "Về sau, trong Y-sơ-ra-ên không còn dấy lên tiên tri nào giống như Môi-se, là người mà Đức Giê-hô-va biết giáp mặt.",
+  "scriptureRefs": [
+    "Xuất Ê-díp-tô Ký 2–14",
+    "Xuất Ê-díp-tô Ký 19–20",
+    "Dân-số Ký 12:3",
+    "Phục-truyền Luật-lệ Ký 34"
+  ],
+  "timeline": [
+    {
+      "period": "40 năm đầu tại Ai Cập",
+      "detail": "Sinh ra giữa lúc Pha-ra-ôn ra lệnh giết bé trai Hê-bơ-rơ; được công chúa Ai Cập vớt lên từ sông Nin và nuôi dạy mọi sự khôn ngoan của người Ê-díp-tô (Xuất 2:1-10; Công-vụ 7:22)."
+    },
+    {
+      "period": "40 năm tại đồng vắng Ma-đi-an",
+      "detail": "Trốn sang Ma-đi-an, sống đời chăn chiên khiêm nhường. Tại núi Hô-rếp, Đức Chúa Trời hiện ra trong bụi gai cháy nhưng không bị thiêu rụi và sai ông trở lại giải cứu dân sự (Xuất 3:1-14)."
+    },
+    {
+      "period": "Xuất Hành & Biển Đỏ",
+      "detail": "Sau 10 tai vạ trên xứ Ê-díp-tô và lễ Vượt Qua đầu tiên, Môi-se giơ gậy rẽ Biển Đỏ, đưa toàn dân Y-sơ-ra-ên đi qua đất khô thoát khỏi quân đội Pha-ra-ôn (Xuất 12–14)."
+    },
+    {
+      "period": "Núi Si-na-i & 40 năm đồng vắng",
+      "detail": "Tiếp nhận Mười Điều Răn cùng giao ước trên núi Si-na-i (Xuất 20), lãnh đạo dân sự qua 40 năm đồng vắng và nhìn thấy Đất Hứa từ đỉnh núi Nê-bô trước khi qua đời ở tuổi 120 (Phục 34:1-7)."
+    }
+  ],
+  "lessons": [
+    "Đức Chúa Trời rèn luyện tấm lòng khiêm nhường (Dân-số Ký 12:3) trong sự ẩn dật trước khi giao phó sứ mạng lớn.",
+    "Sức mạnh thật không đến từ tài hùng biện của con người (Xuất 4:10-12), mà từ sự hiện diện của Đấng 'TA LÀ ĐẤNG TỰ HỮU HẰNG HỮU'."
+  ]
+}

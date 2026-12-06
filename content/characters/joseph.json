@@ -1,0 +1,40 @@
+{
+  "id": "joseph",
+  "name": "Giô-sép",
+  "title": "Từ Hố Sâu & Nhà Tù Đến Tể Tướng Ai Cập",
+  "testament": "Cựu Ước",
+  "era": "Thời Các Tổ Phụ · Sáng-thế Ký 37–50",
+  "image": "/content/characters/images/joseph.jpg",
+  "artCredit": "Sir Lawrence Alma-Tadema (1874) — Giô-sép cai quản kho lẫm Pha-ra-ôn",
+  "summary": "Con trai yêu dấu của Gia-cốp bị chính các anh mình ghen ghét bán làm nô lệ sang Ai Cập, chịu oan ức trong ngục tối nhưng vẫn giữ trọn đức tin và sự thanh sạch, cuối cùng trở thành Tể tướng cứu sống cả gia đình trong 7 năm đói kém.",
+  "keyVerseRef": "Sáng-thế Ký 50:20",
+  "keyVerseText": "Các anh toan làm hại tôi, nhưng Đức Chúa Trời lại toan làm ích cho tôi, hầu cho cứu sống dân sự đông đảo, như ngày nay đã xảy đến.",
+  "scriptureRefs": [
+    "Sáng-thế Ký 37",
+    "Sáng-thế Ký 39–41",
+    "Sáng-thế Ký 45:1-8",
+    "Sáng-thế Ký 50:19-21"
+  ],
+  "timeline": [
+    {
+      "period": "Chiếc áo nhiều màu & bị bán (17 tuổi)",
+      "detail": "Nhận được hai chiêm bao tiên tri về tương lai, bị các anh ghen ghét ném xuống hố rồi bán cho đoàn lái buôn Ích-ma-ên với giá 20 miếng bạc (Sáng 37:28)."
+    },
+    {
+      "period": "Nhà Phô-ti-pha & Ngục tối",
+      "detail": "Trung tín quản lý nhà Phô-ti-pha, kiên quyết từ chối cám dỗ tội lỗi ('Làm sao tôi dám làm điều đại ác dường ấy, mà phạm tội cùng Đức Chúa Trời sao?' — Sáng 39:9) nên bị vu oan bỏ tù."
+    },
+    {
+      "period": "Giải mộng cho Pha-ra-ôn (30 tuổi)",
+      "detail": "Giải đúng điềm báo 7 năm được mùa và 7 năm đói kém của Pha-ra-ôn, được cất nhắc làm Tể tướng toàn xứ Ai Cập, chỉ đứng sau Pha-ra-ôn (Sáng 41:39-46)."
+    },
+    {
+      "period": "Tha thứ & Đoàn tụ gia đình",
+      "detail": "Khi các anh sang Ai Cập mua lúa, Giô-sép nhận ra họ, tha thứ trọn vẹn và đón cả nhà Gia-cốp (70 người) sang định cư tại đất Gô-sen (Sáng 45–46)."
+    }
+  ],
+  "lessons": [
+    "Sự trung tín trong nghịch cảnh và ở những nơi không ai nhìn thấy luôn được Đức Chúa Trời ghi nhận.",
+    "Lòng tha thứ thật đến từ cái nhìn đức tin: thấy bàn tay tể trị của Chúa lớn hơn mọi mưu hại của con người."
+  ]
+}
