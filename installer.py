@@ -15,7 +15,7 @@ from tkinter import ttk
 APP_NAME = "Seed"
 APP_DISPLAY_NAME = "Seed — Học Thuộc Câu Gốc & Đọc Kinh Thánh"
 APP_PUBLISHER = "Seed"
-APP_VERSION = "1.1.7"
+APP_VERSION = "1.1.8"
 UNINSTALL_REG_KEY = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\DongAn"
 
 
@@ -160,15 +160,21 @@ def perform_install(progress_cb=None):
     dest_exe = install_dir / "DongAn.exe"
     dest_icon = install_dir / "seed_icon.ico"
 
+    # Đảm bảo tiến trình cài đặt không đứng trong install_dir (tránh khóa thư mục khi xóa bản cũ)
+    try:
+        os.chdir(os.environ.get("TEMP") or str(Path.home()))
+    except OSError:
+        pass
+
     report(15, "Đang đóng phiên bản cũ (nếu đang mở)...")
     _run_hidden(["taskkill", "/F", "/IM", "DongAn.exe", "/T"])
-    time.sleep(0.7)
+    time.sleep(0.8)
 
     report(40, "Đang cài đặt ứng dụng Seed (chế độ khởi động nhanh)...")
     install_dir.mkdir(parents=True, exist_ok=True)
     if src_zip.exists():
         # Dọn sạch bản cũ (kể cả chuyển từ --onefile sang --onedir) với cơ chế thử lại nếu Windows nhả khóa chậm
-        for attempt in range(4):
+        for attempt in range(8):
             try:
                 old_internal = install_dir / "_internal"
                 if old_internal.exists():
@@ -176,9 +182,9 @@ def perform_install(progress_cb=None):
                 if dest_exe.exists():
                     dest_exe.unlink()
                 break
-            except PermissionError:
+            except OSError:
                 _run_hidden(["taskkill", "/F", "/IM", "DongAn.exe", "/T"])
-                time.sleep(0.6)
+                time.sleep(0.7)
         with zipfile.ZipFile(src_zip, "r") as zf:
             # Bảo vệ chống Zip Slip + giải nén toàn bộ DongAn.exe và _internal\
             install_resolved = install_dir.resolve()
@@ -224,10 +230,22 @@ def perform_install(progress_cb=None):
 
     report(100, "Cài đặt hoàn tất! Đang mở Seed...")
     try:
-        os.startfile(str(dest_exe))
+        creation_flags = getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
+        subprocess.Popen(
+            [str(dest_exe)],
+            cwd=str(install_dir),
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            creationflags=creation_flags,
+            close_fds=True,
+        )
+        time.sleep(0.8)
     except Exception:
-        creation_flags = getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
-        subprocess.Popen([str(dest_exe)], cwd=str(install_dir), creationflags=creation_flags, close_fds=True)
+        try:
+            os.startfile(str(dest_exe))
+        except Exception:
+            pass
 
 
 def run_gui():
@@ -382,6 +400,14 @@ if __name__ == "__main__":
         try:
             perform_install()
         except Exception:
+            try:
+                import traceback
+                appdata = os.environ.get("APPDATA")
+                log_dir = (Path(appdata) / "LongGhiKhac") if appdata else (Path.home() / ".long-ghi-khac")
+                log_dir.mkdir(parents=True, exist_ok=True)
+                (log_dir / "update_error.log").write_text(traceback.format_exc(), encoding="utf-8")
+            except Exception:
+                pass
             sys.exit(1)
     else:
         run_gui()

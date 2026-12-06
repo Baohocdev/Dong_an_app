@@ -30,7 +30,7 @@ except ImportError:
 APP_NAME = "Seed"
 APP_TITLE = "Seed — Học Thuộc Câu Gốc & Đọc Kinh Thánh"
 APP_ID = "DongAn.BibleMemory.Desktop.1"
-APP_VERSION = "1.1.7"
+APP_VERSION = "1.1.8"
 # Dán link trực tiếp tới file version.json (ví dụ GitHub Releases raw URL) để bật tự động cập nhật online:
 UPDATE_MANIFEST_URL = "https://github.com/Baohocdev/Dong_an_app/releases/latest/download/version.json"
 REMOTE_NOTICE_URL = "https://raw.githubusercontent.com/Baohocdev/Dong_an_app/main/notice.json"
@@ -753,10 +753,18 @@ class DesktopBridge:
                     return
 
                 self._update_progress["phase"] = "installing"
-                creation_flags = getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
-                subprocess.Popen([str(installer_path), "--silent-update"], creationflags=creation_flags, close_fds=True)
+                creation_flags = getattr(subprocess, "CREATE_NO_WINDOW", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
+                subprocess.Popen(
+                    [str(installer_path), "--silent-update"],
+                    cwd=str(tmp_dir),
+                    stdin=subprocess.DEVNULL,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    creationflags=creation_flags,
+                    close_fds=True,
+                )
 
-                time.sleep(0.7)
+                time.sleep(0.8)
                 win = webview.active_window()
                 if win:
                     win.destroy()
