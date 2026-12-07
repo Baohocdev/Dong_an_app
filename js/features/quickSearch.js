@@ -370,8 +370,10 @@
     if (!item || !ctx) return;
     if (typeof item.bookId === 'number') {
       saveRecentSearch(item);
+      runQuickQuery('');
       ctx.openBibleAt(item.bookId, item.chapter || 1, item.verseStart || 1);
     } else if (item.verseId) {
+      runQuickQuery('');
       ctx.openPracticeForVerse(item.verseId);
     }
   }

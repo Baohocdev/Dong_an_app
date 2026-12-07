@@ -371,11 +371,11 @@
     }
 
     const measurer = getOrCreateMeasurer();
-    const serifFont = getComputedStyle(document.documentElement).getPropertyValue('--font-serif') || "'Lora', Georgia, serif";
-    const sansFont = getComputedStyle(document.documentElement).getPropertyValue('--font-sans') || "'Inter', sans-serif";
+    const serifFont = getComputedStyle(document.documentElement).getPropertyValue('--font-serif') || "'Lora', 'Times New Roman', serif";
+    const sansFont = getComputedStyle(document.documentElement).getPropertyValue('--font-sans') || "'Be Vietnam Pro', 'Segoe UI', sans-serif";
     measurer.style.width = `${dims.width}px`;
     measurer.style.fontFamily = fontStyle === 'vintage'
-      ? "'Palatino Linotype', 'Book Antiqua', 'Cambria', Georgia, serif"
+      ? "'Lora', 'Cambria', 'Times New Roman', serif"
       : (fontStyle === 'modern' ? sansFont : serifFont);
     measurer.style.letterSpacing = fontStyle === 'vintage' ? '0.015em' : 'normal';
     measurer.style.fontSize = `${fontSize}px`;
@@ -523,12 +523,16 @@
     }
   }
 
+  function isCompactScrollMode() {
+    return window.innerWidth <= 1040;
+  }
+
   function goNextSpread() {
     if (!bibleUi.chapterData) return;
     recordPageFlip();
     const spreads = getCurrentSpreads();
 
-    if (bibleUi.spreadIndex + 1 < spreads.length) {
+    if (!isCompactScrollMode() && bibleUi.spreadIndex + 1 < spreads.length) {
       bibleUi.spreadIndex++;
       bibleUi.turnDirection = 'next';
       clearSelection();
@@ -555,7 +559,7 @@
   function goPrevSpread() {
     if (!bibleUi.chapterData) return;
     recordPageFlip();
-    if (bibleUi.spreadIndex > 0) {
+    if (!isCompactScrollMode() && bibleUi.spreadIndex > 0) {
       bibleUi.spreadIndex--;
       bibleUi.turnDirection = 'prev';
       clearSelection();
@@ -860,66 +864,93 @@
           </div>
         </div>
 
-        <!-- Realistic Open Leather-Bound Bible with 3D Flip & Clickable Edges -->
-        <div class="open-book-desk">
-          <div class="book-ribbon" aria-hidden="true"></div>
-          <div class="book-spread paper-${paperTone} font-${fontStyle}" id="book-spread">
-            <button type="button" class="page-turn-hotspot page-turn-hotspot-left" id="hotspot-prev" title="Nhấp để lật về trang trước">
-              <span class="page-turn-arrow">‹</span>
-              <span class="page-corner-curl"></span>
-            </button>
-            <button type="button" class="page-turn-hotspot page-turn-hotspot-right" id="hotspot-next" title="Nhấp để lật sang trang sau">
-              <span class="page-turn-arrow">›</span>
-              <span class="page-corner-curl"></span>
-            </button>
-
-            ${flipDir ? `<div class="book-flip-sheet ${flipDir === 'next' ? 'flip-next' : 'flip-prev'}" id="book-flip-sheet"></div>` : ''}
-
-            <!-- Left Page -->
-            <div class="book-page book-page-left" id="book-page-left" title="Nhấp vào mép hoặc khoảng trống để lật trang trước">
-              <div class="page-running-head">
-                <span>Kinh Thánh 1925</span>
-                <span>${curBook.testament === 'OT' ? 'Cựu Ước' : 'Tân Ước'}</span>
-              </div>
-
-              ${bibleUi.spreadIndex === 0 ? `
-                <div class="book-chapter-heading">
-                  <h2>${ctx.escapeHtml(curBook.name)} · Chương ${bibleUi.chapter}</h2>
+        <!-- Realistic Open Leather-Bound Bible (2-Page Spread on wide, 1-Page Scroll when narrowed) -->
+        ${(() => {
+          const compactScroll = isCompactScrollMode();
+          if (compactScroll) {
+            const allVerses = (bibleUi.chapterData && Array.isArray(bibleUi.chapterData.verses))
+              ? bibleUi.chapterData.verses.map((t, idx) => ({ num: idx + 1, text: t }))
+              : [];
+            return `
+              <div class="open-book-desk is-scroll-mode">
+                <div class="book-spread book-scroll-mode paper-${paperTone} font-${fontStyle}" id="book-spread">
+                  <div class="book-page book-page-scroll">
+                    <div class="book-chapter-heading">
+                      <h2>${ctx.escapeHtml(curBook.name)} · Chương ${bibleUi.chapter}</h2>
+                    </div>
+                    <div class="book-page-content align-${textAlign}">
+                      ${bibleUi.isLoading
+                        ? `<p style="text-align:center; color:var(--text-muted); margin-top:40px;">Đang mở chương sách...</p>`
+                        : renderVerseSpans(allVerses, bibleUi.bookId, bibleUi.chapter, cfg.highlights)}
+                    </div>
+                    ${!bibleUi.isLoading && allVerses.length > 0 ? `<p class="book-scroll-end">— Hết chương ${bibleUi.chapter} —</p>` : ''}
+                  </div>
                 </div>
-              ` : ''}
-
-              <div class="book-page-content align-${textAlign}">
-                ${bibleUi.isLoading
-                  ? `<p style="text-align:center; color:var(--text-muted); margin-top:60px;">Đang mở trang sách...</p>`
-                  : renderVerseSpans(currentSpread.left, bibleUi.bookId, bibleUi.chapter, cfg.highlights)}
               </div>
+            `;
+          }
+          return `
+            <div class="open-book-desk">
+              <div class="book-ribbon" aria-hidden="true"></div>
+              <div class="book-spread paper-${paperTone} font-${fontStyle}" id="book-spread">
+                <button type="button" class="page-turn-hotspot page-turn-hotspot-left" id="hotspot-prev" title="Nhấp để lật về trang trước">
+                  <span class="page-turn-arrow">‹</span>
+                  <span class="page-corner-curl"></span>
+                </button>
+                <button type="button" class="page-turn-hotspot page-turn-hotspot-right" id="hotspot-next" title="Nhấp để lật sang trang sau">
+                  <span class="page-turn-arrow">›</span>
+                  <span class="page-corner-curl"></span>
+                </button>
 
-              <div class="page-running-foot">
-                <span>${currentSpread.leftNum}</span>
-                <span>${ctx.escapeHtml(curBook.name)} ${bibleUi.chapter}</span>
+                ${flipDir ? `<div class="book-flip-sheet ${flipDir === 'next' ? 'flip-next' : 'flip-prev'}" id="book-flip-sheet"></div>` : ''}
+
+                <!-- Left Page -->
+                <div class="book-page book-page-left" id="book-page-left" title="Nhấp vào mép hoặc khoảng trống để lật trang trước">
+                  <div class="page-running-head">
+                    <span>Kinh Thánh 1925</span>
+                    <span>${curBook.testament === 'OT' ? 'Cựu Ước' : 'Tân Ước'}</span>
+                  </div>
+
+                  ${bibleUi.spreadIndex === 0 ? `
+                    <div class="book-chapter-heading">
+                      <h2>${ctx.escapeHtml(curBook.name)} · Chương ${bibleUi.chapter}</h2>
+                    </div>
+                  ` : ''}
+
+                  <div class="book-page-content align-${textAlign}">
+                    ${bibleUi.isLoading
+                      ? `<p style="text-align:center; color:var(--text-muted); margin-top:60px;">Đang mở trang sách...</p>`
+                      : renderVerseSpans(currentSpread.left, bibleUi.bookId, bibleUi.chapter, cfg.highlights)}
+                  </div>
+
+                  <div class="page-running-foot">
+                    <span>${currentSpread.leftNum}</span>
+                    <span>${ctx.escapeHtml(curBook.name)} ${bibleUi.chapter}</span>
+                  </div>
+                </div>
+
+                <!-- Right Page -->
+                <div class="book-page book-page-right" id="book-page-right" title="Nhấp vào mép hoặc khoảng trống để lật trang sau">
+                  <div class="page-running-head">
+                    <span>${ctx.escapeHtml(curBook.name)}</span>
+                    <span>Chương ${bibleUi.chapter}</span>
+                  </div>
+
+                  <div class="book-page-content align-${textAlign}">
+                    ${bibleUi.isLoading
+                      ? ''
+                      : renderVerseSpans(currentSpread.right, bibleUi.bookId, bibleUi.chapter, cfg.highlights)}
+                  </div>
+
+                  <div class="page-running-foot">
+                    <span>Bản Truyền Thống</span>
+                    <span>${currentSpread.rightNum}</span>
+                  </div>
+                </div>
               </div>
             </div>
-
-            <!-- Right Page -->
-            <div class="book-page book-page-right" id="book-page-right" title="Nhấp vào mép hoặc khoảng trống để lật trang sau">
-              <div class="page-running-head">
-                <span>${ctx.escapeHtml(curBook.name)}</span>
-                <span>Chương ${bibleUi.chapter}</span>
-              </div>
-
-              <div class="book-page-content align-${textAlign}">
-                ${bibleUi.isLoading
-                  ? ''
-                  : renderVerseSpans(currentSpread.right, bibleUi.bookId, bibleUi.chapter, cfg.highlights)}
-              </div>
-
-              <div class="page-running-foot">
-                <span>Bản Truyền Thống</span>
-                <span>${currentSpread.rightNum}</span>
-              </div>
-            </div>
-          </div>
-        </div>
+          `;
+        })()}
 
         ${sel ? `
           <div class="bible-verse-actionbar">
@@ -945,14 +976,16 @@
 
         <div class="book-footer-nav">
           <button type="button" class="btn btn-secondary btn-sm" id="bible-prev-page-btn">
-            ‹ Trang trước
+            ${isCompactScrollMode() ? '‹ Chương trước' : '‹ Trang trước'}
           </button>
           <span class="book-page-indicator">
-            Trang ${currentSpread.leftNum}–${currentSpread.rightNum} / ${spreads.length * 2} · Chương ${bibleUi.chapter}/${curBook.chapterCount}
-            <span class="book-hint-text">(Phím ← → lật trang · F toàn màn hình · Shift+Nhấp để chọn nhiều câu)</span>
+            ${isCompactScrollMode()
+              ? `${ctx.escapeHtml(curBook.name)} · Chương ${bibleUi.chapter}/${curBook.chapterCount}`
+              : `Trang ${currentSpread.leftNum}–${currentSpread.rightNum} / ${spreads.length * 2} · Chương ${bibleUi.chapter}/${curBook.chapterCount}
+                 <span class="book-hint-text">(Phím ← → lật trang · F toàn màn hình · Shift+Nhấp để chọn nhiều câu)</span>`}
           </span>
           <button type="button" class="btn btn-primary btn-sm" id="bible-next-page-btn">
-            Trang sau ›
+            ${isCompactScrollMode() ? 'Chương sau ›' : 'Trang sau ›'}
           </button>
         </div>
       </div>
@@ -1115,8 +1148,14 @@
 
   function wireEvents(curBook, sel) {
     const spreadEl = document.getElementById('book-spread');
-    if (spreadEl) {
+    if (spreadEl && !isCompactScrollMode()) {
       spreadEl.addEventListener('wheel', handleBookWheel, { passive: false });
+    }
+    if (spreadEl && isCompactScrollMode() && bibleUi.selectedStart) {
+      const targetSpan = spreadEl.querySelector(`[data-verse-num="${bibleUi.selectedStart}"]`);
+      if (targetSpan) {
+        requestAnimationFrame(() => targetSpan.scrollIntoView({ behavior: 'smooth', block: 'center' }));
+      }
     }
 
     document.getElementById('bible-open-picker-btn')?.addEventListener('click', () => {

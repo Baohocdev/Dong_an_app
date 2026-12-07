@@ -1306,12 +1306,12 @@
           <div class="game-whois-showcase" style="background-image: linear-gradient(115deg, rgba(16, 24, 44, 0.94) 0%, rgba(24, 34, 60, 0.86) 55%, rgba(36, 28, 54, 0.78) 100%), url('${WHOIS_BG}');">
             <div class="whois-showcase-top">
               <div class="whois-companion-orb lg">
-                <img src="${COMPANION_IMG}" alt="Sứ giả Đóng Ấn 3D" />
+                <img src="${COMPANION_IMG}" alt="Sứ giả Seed 3D" />
               </div>
               <div class="whois-banner-info">
                 <div class="whois-banner-kicker">80 NHÂN VẬT KINH THÁNH · HOẠT CẢNH ĐÈN LỒNG 3D</div>
                 <h3>🕯️ Đoán Nhân Vật Qua 3 Gợi Ý</h3>
-                <p>Cùng <b>Sứ Giả Đóng Ấn 3D</b> thắp đèn lồng mở dần 3 manh mối lịch sử. Ở <b>Bậc 4 Tối Thượng</b>, bạn phải <b>tự gõ tên nhân vật</b> (không hiện đáp án) để thử thách bản lĩnh thực sự!</p>
+                <p>Cùng <b>Sứ Giả Seed 3D</b> thắp đèn lồng mở dần 3 manh mối lịch sử. Ở <b>Bậc 4 Tối Thượng</b>, bạn phải <b>tự gõ tên nhân vật</b> (không hiện đáp án) để thử thách bản lĩnh thực sự!</p>
               </div>
             </div>
             <div class="whois-rules-strip">
@@ -1445,7 +1445,7 @@
             <div class="gp-bottom">
               <div class="gp-kicker">CHẾ ĐỘ 2 · ĐÈN LỒNG 3 GỢI Ý</div>
               <h3>Đoán Nhân Vật</h3>
-              <p>Cùng Sứ Giả Đóng Ấn 3D mở dần 3 manh mối để đoán 80 nhân vật Cựu &amp; Tân Ước — Bậc 4 tự gõ tên cực khó!</p>
+              <p>Cùng Sứ Giả Seed 3D mở dần 3 manh mối để đoán 80 nhân vật Cựu &amp; Tân Ước — Bậc 4 tự gõ tên cực khó!</p>
               <span class="gp-cta">Vào phòng đoán →</span>
             </div>
           </article>
@@ -1833,7 +1833,7 @@
             ${!isTl ? `
               <div class="game-vn-companion ${compStateCls}">
                 <div class="game-companion-avatar-3d">
-                  <img src="${COMPANION_IMG}" alt="Sứ giả Đóng Ấn 3D" />
+                  <img src="${COMPANION_IMG}" alt="Sứ giả Seed 3D" />
                 </div>
                 <div class="game-vn-speech">
                   <span class="companion-name">${ctx.escapeHtml(gUi.mode === 'whois' ? 'Sứ Giả Đèn Lồng' : sc.guide)}</span>

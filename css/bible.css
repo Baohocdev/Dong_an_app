@@ -3015,3 +3015,57 @@ html[data-theme="dark"] .tips-folder-dock.pinned {
 .book-spread.font-modern .book-page-content {
   font-family: var(--font-sans) !important;
 }
+
+/* ==========================================================================
+   SINGLE-PAGE CONTINUOUS SCROLL MODE (auto-active when window <= 1040px)
+   ========================================================================== */
+.open-book-desk.is-scroll-mode {
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  border: none;
+}
+
+.book-spread.book-scroll-mode {
+  display: block;
+  grid-template-columns: 1fr;
+  height: auto;
+  max-height: calc(100vh - 196px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-radius: 14px;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+}
+
+.book-spread.book-scroll-mode::after {
+  display: none !important;
+}
+
+.book-page-scroll {
+  padding: 26px 28px 34px;
+  max-width: 720px;
+  margin: 0 auto;
+  height: auto;
+  overflow: visible;
+}
+
+.book-page-scroll .book-chapter-heading {
+  margin: 0 0 18px;
+  text-align: center;
+}
+
+.book-page-scroll .book-page-content {
+  overflow: visible;
+  height: auto;
+  padding-right: 0;
+  line-height: 1.92;
+}
+
+.book-scroll-end {
+  margin: 24px 0 4px;
+  text-align: center;
+  font-size: 0.84rem;
+  font-style: italic;
+  color: var(--text-muted);
+}

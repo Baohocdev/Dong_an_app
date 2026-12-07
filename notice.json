@@ -1,11 +1,11 @@
 {
-  "id": "notice-seed-v1.1.5-2026-12-06",
+  "id": "notice-seed-v1.1.9-2026-12-07",
   "active": true,
-  "badge": "💌 Lời nhắn từ Seed · v1.1.5",
-  "title": "Chúc ngày Chủ Nhật ơn phước · Cập nhật Seed v1.1.5",
-  "message": "Chúc mọi người có ngày chủ nhật ơn phước, hiện đã có bản update 1.1.5 về việc thay đổi tên và ảnh đại diện của app nhằm bảo an và xử lý các lỗi font chữ. Bên cạnh đó, app đã sử dụng được cho các máy Mac. Xin cảm ơn",
+  "badge": "💌 Bản cập nhật mới · Seed v1.1.9",
+  "title": "Đã có Seed v1.1.9 — Đọc Kinh Thánh mượt hơn khi thu nhỏ!",
+  "message": "Seed v1.1.9 đã ra mắt: tự động chuyển Kinh Thánh sang chế độ 1 trang cuộn dọc khi thu nhỏ cửa sổ, tự xóa ô tìm nhanh sau khi xem câu để tra câu mới nhanh hơn, và cải thiện độ ổn định tự cập nhật. Mời mọi người mở Cài đặt để cập nhật nhé!",
   "actionLabel": "⚙️ Mở Cài đặt để cập nhật",
   "actionView": "settings",
-  "date": "06/12/2026",
+  "date": "07/12/2026",
   "expiresAt": "2026-12-31"
 }

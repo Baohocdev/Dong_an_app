@@ -141,7 +141,7 @@
 
   function exportStateJSON(state) {
     const payload = {
-      app: 'Đóng Ấn',
+      app: 'Seed',
       exportedAt: new Date().toISOString(),
       version: 1,
       verses: state.verses,

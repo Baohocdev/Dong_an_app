@@ -141,7 +141,7 @@
     { id: 't47', name: 'Người Trồng Cây Nở Hoa', desc: 'Đạt 150 điểm trưởng thành trong Khu Vườn Thành Tích.', category: 'Huyền thoại', tier: 'silver', target: 150, val: (m) => m.growthPoints },
     { id: 't48', name: 'Chủ Vườn Táo Vàng', desc: 'Thu hoạch được 10 Quả Táo Vàng (đạt 800 điểm trưởng thành).', category: 'Huyền thoại', tier: 'gold', target: 10, val: (m) => m.appleCount },
     { id: 't49', name: 'Cây Sự Sống Đời Thực', desc: 'Đạt 1.500 điểm trưởng thành trong Khu Vườn Thành Tích.', category: 'Huyền thoại', tier: 'legend', target: 1500, val: (m) => m.growthPoints },
-    { id: 't50', name: 'Đỉnh Cao Đóng Ấn', desc: 'Mở khóa thành công ít nhất 35/50 danh hiệu cao quý.', category: 'Huyền thoại', tier: 'legend', target: 35, val: (m) => m.unlockedCount },
+    { id: 't50', name: 'Đỉnh Cao Seed', desc: 'Mở khóa thành công ít nhất 35/50 danh hiệu cao quý.', category: 'Huyền thoại', tier: 'legend', target: 35, val: (m) => m.unlockedCount },
 
     // --- NHÓM 6: 10 DANH HIỆU ĐỘC QUYỀN CỬA HÀNG GAME (CHỈ MUA BẰNG XU TRONG GAME) ---
     { id: 'g01', name: 'Lữ Khách Cánh Đồng', desc: 'Danh hiệu cửa hàng Trò chơi — mua bằng 120 Xu.', category: 'Cửa hàng Game', tier: 'bronze', shopOnly: true, price: 120, target: 1, val: () => 0 },
