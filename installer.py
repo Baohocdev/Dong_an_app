@@ -15,7 +15,7 @@ from tkinter import ttk
 APP_NAME = "Seed"
 APP_DISPLAY_NAME = "Seed — Học Thuộc Câu Gốc & Đọc Kinh Thánh"
 APP_PUBLISHER = "Seed"
-APP_VERSION = "1.2.0"
+APP_VERSION = "1.2.1"
 UNINSTALL_REG_KEY = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\DongAn"
 
 
