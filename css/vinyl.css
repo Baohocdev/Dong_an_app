@@ -12,12 +12,18 @@
   gap: 8px;
   padding: 6px 14px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #251a13, #1a120d);
-  border: 1px solid rgba(215, 184, 106, 0.52);
-  color: #f3d27a;
-  font-size: 0.75rem;
-  font-weight: 800;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.74rem;
+  font-weight: 700;
   letter-spacing: 0.08em;
+}
+
+[data-theme="dark"] .vinyl-rpm-pill {
+  background: rgba(20, 28, 44, 0.85);
+  border-color: rgba(212, 168, 75, 0.35);
+  color: #f3d27a;
 }
 
 .vinyl-status-dot {
@@ -39,19 +45,18 @@
   align-items: stretch;
 }
 
-/* Vintage Walnut Wood Turntable Cabinet */
+/* Modern Studio Turntable Cabinet — Light: Warm Alabaster | Dark: Obsidian Matte Slate */
 .turntable-cabinet {
   position: relative;
   border-radius: 24px;
   padding: 26px 26px 22px;
   background:
-    radial-gradient(circle at 18% 12%, rgba(255, 206, 128, 0.22) 0%, transparent 48%),
-    linear-gradient(145deg, #3a271a 0%, #24170f 48%, #180f0a 100%);
-  border: 2px solid rgba(198, 167, 94, 0.55);
+    radial-gradient(circle at 20% 12%, rgba(212, 168, 75, 0.14) 0%, transparent 52%),
+    linear-gradient(155deg, #f7f4ee 0%, #ede8de 54%, #e4ded1 100%);
+  border: 1px solid rgba(27, 42, 74, 0.12);
   box-shadow:
-    0 24px 56px rgba(10, 7, 4, 0.52),
-    inset 0 1px 0 rgba(255, 226, 168, 0.22),
-    inset 0 -10px 24px rgba(0, 0, 0, 0.45);
+    0 20px 44px rgba(15, 23, 42, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -59,12 +64,22 @@
   transition: box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
-.turntable-cabinet.drop-hover {
-  border-color: #ffe599;
+[data-theme="dark"] .turntable-cabinet {
+  background:
+    radial-gradient(circle at 22% 14%, rgba(212, 175, 106, 0.11) 0%, transparent 52%),
+    linear-gradient(155deg, #1b2434 0%, #131a27 52%, #0e141f 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
   box-shadow:
-    0 0 0 3px rgba(243, 210, 122, 0.45),
-    0 24px 60px rgba(198, 167, 94, 0.35),
-    inset 0 0 42px rgba(243, 210, 122, 0.16);
+    0 24px 56px rgba(4, 8, 16, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.turntable-cabinet.drop-hover {
+  border-color: #d4a84b;
+  box-shadow:
+    0 0 0 3px rgba(212, 168, 75, 0.32),
+    0 24px 60px rgba(212, 168, 75, 0.22);
 }
 
 .turntable-drop-hint {
@@ -331,31 +346,52 @@
   text-align: center;
   font-size: 0.78rem;
   font-weight: 600;
-  color: rgba(243, 210, 122, 0.88);
+  color: var(--text-secondary);
   margin-top: -6px;
 }
 
-/* Classic Brass Controls */
+[data-theme="dark"] .turntable-arm-caption {
+  color: rgba(226, 232, 240, 0.72);
+}
+
+/* Modern Studio Controls Dock */
 .turntable-controls {
-  background: rgba(14, 9, 6, 0.58);
-  border: 1px solid rgba(198, 167, 94, 0.34);
-  border-radius: 16px;
-  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(27, 42, 74, 0.1);
+  border-radius: 18px;
+  padding: 16px 18px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
+}
+
+[data-theme="dark"] .turntable-controls {
+  background: rgba(10, 15, 25, 0.56);
+  border-color: rgba(255, 255, 255, 0.08);
 }
 
 .tc-now-playing strong {
   display: block;
-  font-family: var(--font-serif);
-  font-size: 1.05rem;
-  color: #f8f1e3;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  font-size: 1.04rem;
+  color: var(--text);
+}
+
+[data-theme="dark"] .tc-now-playing strong {
+  color: #f8fafc;
 }
 
 .tc-now-playing span {
   font-size: 0.78rem;
-  color: #d6ba7d;
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .tc-now-playing span {
+  color: rgba(226, 232, 240, 0.68);
 }
 
 .tc-progress-row {
@@ -364,69 +400,116 @@
   gap: 10px;
   font-size: 0.74rem;
   font-weight: 700;
-  color: #e8dcc8;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .tc-progress-row {
+  color: rgba(226, 232, 240, 0.78);
 }
 
 .vinyl-slider {
   flex: 1;
-  accent-color: #d9b25f;
+  accent-color: #d4a84b;
   cursor: pointer;
-}
-
-.vinyl-slider.vol {
-  width: 90px;
-  flex: none;
 }
 
 .tc-buttons-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
+  justify-content: center;
+  padding-top: 2px;
 }
 
 .tc-transport {
   display: flex;
   align-items: center;
-  gap: 7px;
-  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
 }
 
 .vinyl-ctrl-btn {
-  padding: 7px 12px;
-  border-radius: 10px;
-  border: 1px solid rgba(198, 167, 94, 0.42);
-  background: rgba(255, 255, 255, 0.06);
-  color: #f3ead8;
-  font-size: 0.8rem;
-  font-weight: 700;
+  position: relative;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(27, 42, 74, 0.14);
+  background: rgba(255, 255, 255, 0.85);
+  color: #1e293b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  transition: all 0.14s ease;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+[data-theme="dark"] .vinyl-ctrl-btn {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
 }
 
 .vinyl-ctrl-btn:hover {
-  border-color: #f3d27a;
-  background: rgba(198, 167, 94, 0.18);
+  transform: translateY(-2px);
+  border-color: rgba(212, 168, 75, 0.6);
+  background: rgba(212, 168, 75, 0.14);
+  color: #b5892e;
+}
+
+[data-theme="dark"] .vinyl-ctrl-btn:hover {
+  border-color: rgba(243, 210, 122, 0.55);
+  background: rgba(212, 168, 75, 0.16);
+  color: #f8e5b0;
+}
+
+.vinyl-ctrl-btn:active {
+  transform: scale(0.93);
 }
 
 .vinyl-ctrl-btn.primary {
-  background: linear-gradient(135deg, #d7b25c, #b58d38);
-  color: #1c130a;
-  border-color: #ffe599;
+  width: 58px;
+  height: 58px;
+  background: linear-gradient(135deg, #e0b860 0%, #c4963b 100%);
+  color: #111827;
+  border: 1px solid rgba(255, 236, 184, 0.72);
+  box-shadow: 0 10px 24px rgba(196, 150, 59, 0.34);
+}
+
+.vinyl-ctrl-btn.primary:hover {
+  transform: translateY(-2px) scale(1.04);
+  background: linear-gradient(135deg, #ebd082 0%, #d4a64a 100%);
+  color: #0f172a;
+  box-shadow: 0 14px 28px rgba(196, 150, 59, 0.44);
 }
 
 .vinyl-ctrl-btn.active {
-  border-color: #f3d27a;
-  color: #ffe599;
-  background: rgba(198, 167, 94, 0.22);
+  border-color: #d4a84b;
+  color: #9e7422;
+  background: rgba(212, 168, 75, 0.18);
 }
 
-.tc-volume {
-  display: flex;
+[data-theme="dark"] .vinyl-ctrl-btn.active {
+  border-color: rgba(243, 210, 122, 0.65);
+  color: #f6dc95;
+  background: rgba(212, 168, 75, 0.2);
+}
+
+.vinyl-loop-badge {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #d4a84b;
+  color: #111827;
+  font-size: 0.62rem;
+  font-weight: 800;
+  line-height: 1;
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  color: #f3d27a;
+  justify-content: center;
 }
 
 /* Right: Wooden Vinyl Crate (Rổ Đĩa) */
@@ -673,81 +756,9 @@
 
 
 /* =========================================================
-   UPGRADED VINYL VOLUME & SEEK CONTROLS
+   UPGRADED VINYL SEEK CONTROLS
    ========================================================= */
-.turntable-controls .tc-buttons-row {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  align-items: stretch;
-}
-
-.turntable-controls .tc-transport {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.turntable-controls .tc-volume {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(212, 168, 75, 0.28);
-  width: 100%;
-}
-
-.vinyl-vol-btn {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  border: 1px solid rgba(212, 168, 75, 0.42);
-  background: rgba(255, 248, 232, 0.09);
-  color: #f6e7c5;
-  font-size: 1.08rem;
-  font-weight: 700;
-  line-height: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
-}
-
-.vinyl-vol-btn:hover {
-  background: rgba(212, 168, 75, 0.25);
-  border-color: #e4be6a;
-}
-
-.vinyl-vol-btn:active {
-  transform: scale(0.94);
-}
-
-.vinyl-vol-btn.mute {
-  font-size: 1.15rem;
-}
-
 .turntable-controls .vinyl-slider {
   cursor: pointer;
-  height: 8px;
-}
-
-.turntable-controls .vinyl-slider.vol {
-  flex: 1;
-  width: auto;
-  min-width: 90px;
-}
-
-.vinyl-vol-pct {
-  min-width: 42px;
-  text-align: right;
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: #f3d282;
-  font-variant-numeric: tabular-nums;
-  flex-shrink: 0;
+  height: 7px;
 }

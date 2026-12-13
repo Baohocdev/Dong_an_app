@@ -479,8 +479,12 @@
             bibleUi.spreadIndex = targetIdx >= 0 ? targetIdx : 0;
             bibleUi.selectionStart = opts.targetVerse;
             bibleUi.selectionEnd = opts.targetVerse;
+            bibleUi.pendingScrollVerse = opts.targetVerse;
+            bibleUi.pendingScrollTop = null;
           } else {
             bibleUi.spreadIndex = opts.jumpToLastSpread ? Math.max(0, spreads.length - 1) : 0;
+            bibleUi.pendingScrollVerse = null;
+            bibleUi.pendingScrollTop = 0;
           }
         } else {
           ctx.showToast((res && res.error) || 'Không tải được chương Kinh Thánh.');
@@ -797,6 +801,11 @@
     const container = document.getElementById('view-bible');
     if (!container || !ctx) return;
 
+    const prevSpreadEl = document.getElementById('book-spread');
+    const savedScrollTop = (prevSpreadEl && prevSpreadEl.classList.contains('book-scroll-mode'))
+      ? prevSpreadEl.scrollTop
+      : null;
+
     applyFullscreenClass();
 
     if (!bibleUi.chapterData && !bibleUi.isLoading && !bibleUi.loadFailed) {
@@ -993,7 +1002,7 @@
       ${bibleUi.pickerOpen ? renderPickerModal(books, hlCount) : ''}
     `;
 
-    wireEvents(curBook, sel);
+    wireEvents(curBook, sel, savedScrollTop);
   }
 
   function renderPickerModal(books, hlCount) {
@@ -1146,15 +1155,24 @@
     }
   }
 
-  function wireEvents(curBook, sel) {
+  function wireEvents(curBook, sel, savedScrollTop) {
     const spreadEl = document.getElementById('book-spread');
     if (spreadEl && !isCompactScrollMode()) {
       spreadEl.addEventListener('wheel', handleBookWheel, { passive: false });
     }
-    if (spreadEl && isCompactScrollMode() && bibleUi.selectedStart) {
-      const targetSpan = spreadEl.querySelector(`[data-verse-num="${bibleUi.selectedStart}"]`);
-      if (targetSpan) {
-        requestAnimationFrame(() => targetSpan.scrollIntoView({ behavior: 'smooth', block: 'center' }));
+    if (spreadEl && isCompactScrollMode()) {
+      if (bibleUi.pendingScrollVerse) {
+        const targetNum = bibleUi.pendingScrollVerse;
+        bibleUi.pendingScrollVerse = null;
+        const targetSpan = spreadEl.querySelector(`[data-verse="${targetNum}"], [data-verse-num="${targetNum}"]`);
+        if (targetSpan) {
+          requestAnimationFrame(() => targetSpan.scrollIntoView({ behavior: 'auto', block: 'center' }));
+        }
+      } else if (typeof bibleUi.pendingScrollTop === 'number') {
+        spreadEl.scrollTop = bibleUi.pendingScrollTop;
+        bibleUi.pendingScrollTop = null;
+      } else if (typeof savedScrollTop === 'number') {
+        spreadEl.scrollTop = savedScrollTop;
       }
     }
 

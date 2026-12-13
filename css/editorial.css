@@ -514,10 +514,11 @@ textarea:focus-visible {
 }
 
 #view-dashboard .dash-hero-headline {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans) !important;
+  font-weight: 800;
   font-size: clamp(1.85rem, 2.7vw, 2.55rem) !important;
-  line-height: 1.15 !important;
-  letter-spacing: -0.025em;
+  line-height: 1.18 !important;
+  letter-spacing: -0.028em;
   margin: 0 0 10px !important;
 }
 
@@ -1033,6 +1034,82 @@ textarea:focus-visible {
 }
 
 @media (max-width: 1040px) {
+  .sidebar {
+    width: 68px;
+    padding: 14px 8px 12px;
+    align-items: center;
+  }
+  .sidebar .brand {
+    justify-content: center;
+    padding: 2px 0 12px;
+    width: 100%;
+    gap: 0;
+  }
+  .sidebar .brand > div,
+  .sidebar .nav-group-label,
+  .sidebar .nav-item > span:not(.nav-badge),
+  .sidebar .sidebar-qs-btn > span,
+  .sidebar .qs-kbd,
+  .sidebar #quick-theme-label {
+    display: none !important;
+  }
+  .sidebar .nav-list {
+    width: 100%;
+    align-items: center;
+    gap: 4px;
+  }
+  .sidebar .nav-item {
+    position: relative;
+    width: 46px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
+    margin: 0 auto;
+  }
+  .sidebar .nav-item .nav-badge {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    font-size: 0.62rem;
+    line-height: 16px;
+    margin-left: 0;
+  }
+  .sidebar .sidebar-footer {
+    width: 100%;
+    align-items: center;
+    gap: 6px;
+  }
+  .sidebar .sidebar-quicksearch-bar {
+    width: 46px;
+    height: 38px;
+    padding: 0;
+    justify-content: center;
+  }
+  .sidebar .sidebar-qs-btn {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    justify-content: center;
+  }
+  .sidebar .sidebar-bottom-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+  }
+  .sidebar .theme-toggle-btn,
+  .sidebar .sidebar-lock-btn {
+    width: 46px;
+    height: 38px;
+    padding: 0;
+    justify-content: center;
+  }
+  .main-content {
+    padding: 18px 20px 28px;
+  }
   #view-dashboard .dash-hero-grid,
   #view-dashboard .dash-lower-canvas {
     grid-template-columns: 1fr;
@@ -1047,6 +1124,35 @@ textarea:focus-visible {
   }
   #view-dashboard .dash-hero-bleed.has-xmas-decor .dash-greet-cluster {
     padding-left: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .mobile-topbar {
+    width: 100%;
+    margin: 0;
+    border-radius: 0;
+  }
+  .main-content {
+    padding: 12px 12px 76px;
+  }
+  .book-page-scroll {
+    padding: 18px 14px 26px;
+  }
+  .bible-topbar {
+    gap: 6px;
+  }
+  .bible-edition-tag {
+    display: none;
+  }
+  .bible-topbar .btn,
+  .bible-book-trigger {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
+  .book-footer-nav {
+    gap: 6px;
+    flex-wrap: wrap;
   }
 }
 

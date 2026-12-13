@@ -52,9 +52,7 @@
     isPlaying: false,
     armOnDisc: false,
     dropping: false,
-    volume: 0.72,
-    muted: false,
-    prevVolume: 0.72,
+    volume: 1.0,
     loopOne: true,
     currentTime: 0,
     duration: 0,
@@ -453,23 +451,32 @@
 
               <div class="tc-buttons-row">
                 <div class="tc-transport">
-                  <button type="button" class="vinyl-ctrl-btn" id="vinyl-prev-btn" title="Đĩa trước">⏮</button>
-                  <button type="button" class="vinyl-ctrl-btn primary" id="vinyl-play-toggle" title="${vUi.isPlaying ? 'Gạt cần tắt nhạc' : 'Gạt cần phát nhạc'}">
-                    ${vUi.isPlaying ? '⏸ Tắt đĩa' : '▶ Phát đĩa'}
+                  <button type="button" class="vinyl-ctrl-btn" id="vinyl-prev-btn" title="Đĩa trước" aria-label="Đĩa trước">
+                    <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true">
+                      <rect x="4.5" y="5.5" width="2.4" height="13" rx="1.2"></rect>
+                      <path d="M18.2 6.2a1.2 1.2 0 0 1 1.8 1.04v9.52a1.2 1.2 0 0 1-1.8 1.04l-8.1-4.76a1.2 1.2 0 0 1 0-2.08l8.1-4.76Z"></path>
+                    </svg>
                   </button>
-                  <button type="button" class="vinyl-ctrl-btn" id="vinyl-next-btn" title="Đĩa tiếp">⏭</button>
-                  <button type="button" class="vinyl-ctrl-btn ${vUi.loopOne ? 'active' : ''}" id="vinyl-loop-btn" title="Chế độ lặp">
-                    ${vUi.loopOne ? '🔂 Lặp 1 đĩa' : '🔁 Cả rổ'}
+                  <button type="button" class="vinyl-ctrl-btn primary" id="vinyl-play-toggle" title="${vUi.isPlaying ? 'Tạm dừng' : 'Phát đĩa'}" aria-label="${vUi.isPlaying ? 'Tạm dừng' : 'Phát đĩa'}">
+                    ${vUi.isPlaying
+                      ? `<svg viewBox="0 0 24 24" width="25" height="25" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.4" height="14" rx="1.5"></rect><rect x="13.6" y="5" width="4.4" height="14" rx="1.5"></rect></svg>`
+                      : `<svg viewBox="0 0 24 24" width="25" height="25" fill="currentColor" style="transform:translateX(1.5px);" aria-hidden="true"><path d="M7.6 5.2a1.35 1.35 0 0 1 2.04-1.16l10.1 6.12a1.35 1.35 0 0 1 0 2.31l-10.1 6.12A1.35 1.35 0 0 1 7.6 17.43V5.2Z"></path></svg>`}
                   </button>
-                </div>
-                <div class="tc-volume">
-                  <button type="button" class="vinyl-vol-btn mute" id="vinyl-mute-btn" title="${vUi.volume === 0 ? 'Bật lại âm thanh' : 'Tắt tiếng'}">
-                    ${vUi.volume === 0 ? '🔇' : (vUi.volume < 0.45 ? '🔉' : '🔊')}
+                  <button type="button" class="vinyl-ctrl-btn" id="vinyl-next-btn" title="Đĩa tiếp" aria-label="Đĩa tiếp">
+                    <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true">
+                      <path d="M5.8 6.2A1.2 1.2 0 0 0 4 7.24v9.52a1.2 1.2 0 0 0 1.8 1.04l8.1-4.76a1.2 1.2 0 0 0 0-2.08L5.8 6.2Z"></path>
+                      <rect x="17.1" y="5.5" width="2.4" height="13" rx="1.2"></rect>
+                    </svg>
                   </button>
-                  <button type="button" class="vinyl-vol-btn" id="vinyl-vol-down" title="Giảm âm lượng (−10%)" aria-label="Giảm âm lượng">−</button>
-                  <input type="range" id="vinyl-vol" class="vinyl-slider vol" min="0" max="100" value="${Math.round(vUi.volume * 100)}" aria-label="Âm lượng" />
-                  <button type="button" class="vinyl-vol-btn" id="vinyl-vol-up" title="Tăng âm lượng (+10%)" aria-label="Tăng âm lượng">+</button>
-                  <span class="vinyl-vol-pct" id="vinyl-vol-pct">${Math.round(vUi.volume * 100)}%</span>
+                  <button type="button" class="vinyl-ctrl-btn ${vUi.loopOne ? 'active' : ''}" id="vinyl-loop-btn" title="${vUi.loopOne ? 'Đang lặp 1 đĩa (bấm để phát cả rổ)' : 'Đang phát cả rổ (bấm để lặp 1 đĩa)'}" aria-label="${vUi.loopOne ? 'Lặp 1 đĩa' : 'Lặp cả rổ'}">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="m17 2 4 4-4 4"></path>
+                      <path d="M3 11v-1a4 4 0 0 1 4-4h14"></path>
+                      <path d="m7 22-4-4 4-4"></path>
+                      <path d="M21 13v1a4 4 0 0 1-4 4H3"></path>
+                    </svg>
+                    ${vUi.loopOne ? '<span class="vinyl-loop-badge" aria-hidden="true">1</span>' : ''}
+                  </button>
                 </div>
               </div>
             </div>
@@ -538,27 +545,6 @@
     document.getElementById('vinyl-loop-btn')?.addEventListener('click', () => {
       vUi.loopOne = !vUi.loopOne;
       render();
-    });
-
-    document.getElementById('vinyl-vol')?.addEventListener('input', (e) => {
-      applyVolume(Number(e.target.value) / 100);
-    });
-
-    document.getElementById('vinyl-vol-down')?.addEventListener('click', () => {
-      applyVolume(Math.round((vUi.volume - 0.1) * 100) / 100);
-    });
-
-    document.getElementById('vinyl-vol-up')?.addEventListener('click', () => {
-      applyVolume(Math.round((vUi.volume + 0.1) * 100) / 100);
-    });
-
-    document.getElementById('vinyl-mute-btn')?.addEventListener('click', () => {
-      if (vUi.volume > 0) {
-        vUi.prevVolume = vUi.volume;
-        applyVolume(0);
-      } else {
-        applyVolume(vUi.prevVolume > 0 ? vUi.prevVolume : 0.72);
-      }
     });
 
     const seekInput = document.getElementById('vinyl-seek');

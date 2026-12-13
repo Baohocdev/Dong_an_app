@@ -1300,7 +1300,7 @@
             <button type="button" class="btn btn-secondary btn-sm" data-lobby-tab="home">← Quay lại 4 chế độ</button>
             <div class="game-hub-subinfo">
               <strong>🕯️ Đoán Nhân Vật Kinh Thánh Qua 3 Gợi Ý</strong>
-              <span>80 nhân vật Cựu &amp; Tân Ước · Bậc 3 (6 đáp án) · Bậc 4 (Tự gõ tên!)</span>
+              <span>120 nhân vật Cựu &amp; Tân Ước · Bậc 3 (6 đáp án) · Bậc 4 (Tự gõ tên!)</span>
             </div>
           </div>
           <div class="game-whois-showcase" style="background-image: linear-gradient(115deg, rgba(16, 24, 44, 0.94) 0%, rgba(24, 34, 60, 0.86) 55%, rgba(36, 28, 54, 0.78) 100%), url('${WHOIS_BG}');">
@@ -1309,7 +1309,7 @@
                 <img src="${COMPANION_IMG}" alt="Sứ giả Seed 3D" />
               </div>
               <div class="whois-banner-info">
-                <div class="whois-banner-kicker">80 NHÂN VẬT KINH THÁNH · HOẠT CẢNH ĐÈN LỒNG 3D</div>
+                <div class="whois-banner-kicker">120 NHÂN VẬT KINH THÁNH · HOẠT CẢNH ĐÈN LỒNG 3D</div>
                 <h3>🕯️ Đoán Nhân Vật Qua 3 Gợi Ý</h3>
                 <p>Cùng <b>Sứ Giả Seed 3D</b> thắp đèn lồng mở dần 3 manh mối lịch sử. Ở <b>Bậc 4 Tối Thượng</b>, bạn phải <b>tự gõ tên nhân vật</b> (không hiện đáp án) để thử thách bản lĩnh thực sự!</p>
               </div>
@@ -1323,9 +1323,9 @@
               <div class="game-topic-wrap dark">
                 <label for="game-whois-filter">Bộ nhân vật:</label>
                 <select id="game-whois-filter" class="practice-deck-select" aria-label="Chọn bộ nhân vật">
-                  <option value="all" ${gUi.whoisFilter === 'all' ? 'selected' : ''}>Tất cả 80 nhân vật (Cựu &amp; Tân Ước)</option>
-                  <option value="Cựu Ước" ${gUi.whoisFilter === 'Cựu Ước' ? 'selected' : ''}>Chỉ Cựu Ước (50 nhân vật)</option>
-                  <option value="Tân Ước" ${gUi.whoisFilter === 'Tân Ước' ? 'selected' : ''}>Chỉ Tân Ước (30 nhân vật)</option>
+                  <option value="all" ${gUi.whoisFilter === 'all' ? 'selected' : ''}>Tất cả 120 nhân vật (Cựu &amp; Tân Ước)</option>
+                  <option value="Cựu Ước" ${gUi.whoisFilter === 'Cựu Ước' ? 'selected' : ''}>Chỉ Cựu Ước (75 nhân vật)</option>
+                  <option value="Tân Ước" ${gUi.whoisFilter === 'Tân Ước' ? 'selected' : ''}>Chỉ Tân Ước (45 nhân vật)</option>
                 </select>
               </div>
               <button type="button" class="btn btn-gold" id="game-start-whois-btn">
@@ -1420,66 +1420,80 @@
         </div>
       `;
     } else {
-      // Sảnh chính: Lưới 4 Poster 2×2 đồng đều, bắt mắt cho cả 4 trò chơi!
+      // Sảnh chính: Lưới Bento 2020s bất đối xứng (7+5 / 5+7) hiện đại cho 4 trò chơi
       const tlTargetCards = getTimelineTargetCount(curDiff);
       activePanelHtml = `
-        <div class="game-posters-grid">
-          <article class="game-poster-card poster-journey" data-lobby-tab="journey" style="background-image: linear-gradient(180deg, rgba(16, 25, 45, 0.18) 0%, rgba(15, 23, 42, 0.82) 58%, rgba(13, 20, 36, 0.96) 100%), url('${SCENES[0].bg}');">
-            <div class="gp-top">
-              <span class="gp-pill">🌿 ${clearedScenes.length}/4 chặng</span>
-              <span class="gp-reward">+${curDiff.clearBonus} Xu</span>
-            </div>
-            <div class="gp-bottom">
-              <div class="gp-kicker">CHẾ ĐỘ 1 · PHIÊU LƯU GHIBLI</div>
-              <h3>Hành Trình 4 Chặng</h3>
-              <p>Đi qua 4 khung cảnh màu nước Ghibli 3D, vượt ${curDiff.questions} câu hỏi mỗi chặng để chinh phục vườn Lời Chúa.</p>
-              <span class="gp-cta">Chọn chặng chơi →</span>
-            </div>
-          </article>
-
-          <article class="game-poster-card poster-whois" data-lobby-tab="whois" style="background-image: linear-gradient(180deg, rgba(16, 22, 44, 0.22) 0%, rgba(16, 22, 44, 0.84) 58%, rgba(12, 17, 34, 0.97) 100%), url('${WHOIS_BG}');">
-            <div class="gp-top">
-              <span class="gp-pill gold">🕯️ 80 Nhân vật</span>
-              <span class="gp-reward">Tới ×3 Xu</span>
-            </div>
-            <div class="gp-bottom">
-              <div class="gp-kicker">CHẾ ĐỘ 2 · ĐÈN LỒNG 3 GỢI Ý</div>
-              <h3>Đoán Nhân Vật</h3>
-              <p>Cùng Sứ Giả Seed 3D mở dần 3 manh mối để đoán 80 nhân vật Cựu &amp; Tân Ước — Bậc 4 tự gõ tên cực khó!</p>
-              <span class="gp-cta">Vào phòng đoán →</span>
+        <div class="game-posters-grid bento-2020s">
+          <article class="game-poster-card poster-journey bento-wide" data-lobby-tab="journey">
+            <div class="gp-bg" style="background-image: url('${SCENES[0].bg}');"></div>
+            <div class="gp-scrim"></div>
+            <div class="gp-content">
+              <div class="gp-top">
+                <span class="gp-pill">${clearedScenes.length}/4 chặng</span>
+                <span class="gp-reward">+${curDiff.clearBonus} Xu</span>
+              </div>
+              <div class="gp-bottom">
+                <div class="gp-kicker">PHIÊU LƯU · 4 KHUNG CẢNH</div>
+                <h3>Hành Trình 4 Chặng</h3>
+                <p>Đi qua 4 khung cảnh màu nước Ghibli 3D, vượt ${curDiff.questions} câu hỏi mỗi chặng để chinh phục vườn Lời Chúa.</p>
+                <span class="gp-cta">Chọn chặng chơi <span class="gp-cta-arrow" aria-hidden="true">→</span></span>
+              </div>
             </div>
           </article>
 
-          <article class="game-poster-card poster-speed" data-lobby-tab="speed" style="background-image: linear-gradient(180deg, rgba(24, 30, 52, 0.2) 0%, rgba(20, 27, 48, 0.84) 58%, rgba(14, 19, 36, 0.97) 100%), url('${SCENES[2].bg}');">
-            <div class="gp-top">
-              <span class="gp-pill">⚡ Kỷ lục ${bestScore}</span>
-              <span class="gp-reward">×${curDiff.coinMult} Xu</span>
-            </div>
-            <div class="gp-bottom">
-              <div class="gp-kicker">CHẾ ĐỘ 3 · PHẢN XẠ TỐC ĐỘ</div>
-              <h3>Thử Thách 60 Giây</h3>
-              <p>Chạy đua với đồng hồ đếm ngược 60 giây, nối chuỗi Combo liên tiếp để phá kỷ lục điểm số.</p>
-              <span class="gp-cta">Vào thử thách →</span>
+          <article class="game-poster-card poster-whois bento-compact" data-lobby-tab="whois">
+            <div class="gp-bg" style="background-image: url('${WHOIS_BG}');"></div>
+            <div class="gp-scrim"></div>
+            <div class="gp-content">
+              <div class="gp-top">
+                <span class="gp-pill gold">120 Nhân vật</span>
+                <span class="gp-reward">Tới ×3 Xu</span>
+              </div>
+              <div class="gp-bottom">
+                <div class="gp-kicker">SUY LUẬN · 3 GỢI Ý</div>
+                <h3>Đoán Nhân Vật</h3>
+                <p>Mở dần 3 manh mối để đoán 120 nhân vật Cựu &amp; Tân Ước — Bậc 4 tự gõ tên thử thách.</p>
+                <span class="gp-cta">Vào phòng đoán <span class="gp-cta-arrow" aria-hidden="true">→</span></span>
+              </div>
             </div>
           </article>
 
-          <article class="game-poster-card poster-timeline" data-lobby-tab="timeline" style="background-image: linear-gradient(180deg, rgba(16, 25, 45, 0.2) 0%, rgba(15, 24, 44, 0.84) 58%, rgba(12, 18, 34, 0.97) 100%), url('${SCENES[1].bg}');">
-            <div class="gp-top">
-              <span class="gp-pill gold">⏳ 60 Sự kiện</span>
-              <span class="gp-reward">${tlTargetCards} thẻ · ×${curDiff.coinMult} Xu</span>
+          <article class="game-poster-card poster-speed bento-compact" data-lobby-tab="speed">
+            <div class="gp-bg" style="background-image: url('${SCENES[2].bg}');"></div>
+            <div class="gp-scrim"></div>
+            <div class="gp-content">
+              <div class="gp-top">
+                <span class="gp-pill">Kỷ lục ${bestScore}</span>
+                <span class="gp-reward">×${curDiff.coinMult} Xu</span>
+              </div>
+              <div class="gp-bottom">
+                <div class="gp-kicker">PHẢN XẠ TỐC ĐỘ</div>
+                <h3>Thử Thách 60 Giây</h3>
+                <p>Chạy đua với đồng hồ đếm ngược 60 giây, nối chuỗi Combo liên tiếp để phá kỷ lục.</p>
+                <span class="gp-cta">Vào thử thách <span class="gp-cta-arrow" aria-hidden="true">→</span></span>
+              </div>
             </div>
-            <div class="gp-bottom">
-              <div class="gp-kicker">MỚI · KÉO THẢ THẺ BÀI LỊCH SỬ</div>
-              <h3>Dòng Thời Gian Kinh Thánh</h3>
-              <p>Cầm kéo thả từng tấm thẻ sự kiện minh họa vào đúng trục thời gian từ Sáng Thế đến Khải Huyền!</p>
-              <span class="gp-cta">Xếp dòng thời gian →</span>
+          </article>
+
+          <article class="game-poster-card poster-timeline bento-wide" data-lobby-tab="timeline">
+            <div class="gp-bg" style="background-image: url('${SCENES[1].bg}');"></div>
+            <div class="gp-scrim"></div>
+            <div class="gp-content">
+              <div class="gp-top">
+                <span class="gp-pill gold">60 Sự kiện</span>
+                <span class="gp-reward">${tlTargetCards} thẻ · ×${curDiff.coinMult} Xu</span>
+              </div>
+              <div class="gp-bottom">
+                <div class="gp-kicker">LỊCH SỬ · KÉO THẢ THẺ BÀI</div>
+                <h3>Dòng Thời Gian Kinh Thánh</h3>
+                <p>Kéo thả từng tấm thẻ sự kiện minh họa vào đúng trục thời gian từ Sáng Thế đến Khải Huyền.</p>
+                <span class="gp-cta">Xếp dòng thời gian <span class="gp-cta-arrow" aria-hidden="true">→</span></span>
+              </div>
             </div>
           </article>
         </div>
       `;
     }
-
-    const diffPercent = ((gUi.difficulty - 1) / (DIFFICULTIES.length - 1)) * 100;
 
     return `
       <div class="game-lobby-shell">
@@ -1501,35 +1515,29 @@
           </div>
         </div>
 
-        <!-- Thanh trượt đẩy ngang chọn 4 Bậc Độ Khó cực xịn -->
+        <!-- Thanh Segmented Pill chọn 4 Bậc Độ Khó với animation trượt mượt -->
         <div class="diff-slider-panel">
           <div class="diff-slider-head">
             <div class="diff-slider-title">
-              <strong>Bậc Độ Khó: <span class="diff-active-name">${ctx.escapeHtml(curDiff.name)}</span></strong>
-              <span class="diff-active-desc">${ctx.escapeHtml(curDiff.desc)}</span>
+              <strong>Bậc Độ Khó · <span class="diff-active-name" id="diff-active-name">${ctx.escapeHtml(curDiff.name)}</span></strong>
+              <span class="diff-active-desc" id="diff-active-desc">${ctx.escapeHtml(curDiff.desc)}</span>
             </div>
-            <span class="diff-reward-badge">Thưởng ×${curDiff.coinMult} Xu · ${curDiff.hearts} tim</span>
+            <span class="diff-reward-badge" id="diff-reward-badge">Thưởng ×${curDiff.coinMult} Xu · ${curDiff.hearts} tim</span>
           </div>
 
-          <div class="diff-track-shell">
-            <div class="diff-track-rail">
-              <div class="diff-track-fill" style="width:${diffPercent}%;"></div>
-            </div>
-            <input type="range" id="game-diff-range" class="diff-range-input" min="1" max="4" step="1" value="${gUi.difficulty}" aria-label="Đẩy ngang chọn bậc độ khó" />
-            <div class="diff-stops-row">
-              ${DIFFICULTIES.map((d) => `
-                <button type="button" class="diff-stop-btn ${gUi.difficulty === d.level ? 'active' : ''} ${d.level < gUi.difficulty ? 'passed' : ''}" data-set-diff="${d.level}">
-                  <span class="diff-stop-dot"></span>
-                  <strong>${ctx.escapeHtml(d.short)}</strong>
-                  <small>×${d.coinMult} Xu${d.perQSec ? ` · ${d.perQSec}s` : ' · Tự do'}</small>
-                </button>
-              `).join('')}
-            </div>
+          <div class="diff-seg-bar" id="game-diff-seg-bar" data-level="${gUi.difficulty}" style="--diff-idx: ${gUi.difficulty - 1};" role="radiogroup" aria-label="Chọn bậc độ khó">
+            <div class="diff-seg-indicator" aria-hidden="true"></div>
+            ${DIFFICULTIES.map((d) => `
+              <button type="button" class="diff-seg-btn ${gUi.difficulty === d.level ? 'active' : ''}" data-set-diff="${d.level}" role="radio" aria-checked="${gUi.difficulty === d.level ? 'true' : 'false'}">
+                <span class="diff-seg-label">${ctx.escapeHtml(d.short)}</span>
+                <small class="diff-seg-meta">×${d.coinMult} Xu${d.perQSec ? ` · ${d.perQSec}s` : ' · Tự do'}</small>
+              </button>
+            `).join('')}
           </div>
         </div>
 
-        <!-- 3 Poster Lớn ngang hàng hoặc màn hình con của chế độ vừa chọn -->
-        ${activePanelHtml}
+        <!-- 4 Thẻ Bento 2020s hoặc màn hình con của chế độ vừa chọn -->
+        <div id="game-lobby-active-panel">${activePanelHtml}</div>
       </div>
     `;
   }
@@ -1929,7 +1937,43 @@
 
     container.querySelectorAll('[data-set-diff]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        gUi.difficulty = Number(btn.dataset.setDiff) || 1;
+        const nextLv = Number(btn.dataset.setDiff) || 1;
+        if (nextLv === gUi.difficulty) return;
+        gUi.difficulty = nextLv;
+        const curDiff = getCurrentDiff();
+        const segBar = document.getElementById('game-diff-seg-bar');
+        if (segBar) {
+          // Cập nhật in-place để pill indicator trượt mượt bằng CSS transition
+          segBar.style.setProperty('--diff-idx', String(nextLv - 1));
+          segBar.setAttribute('data-level', String(nextLv));
+          segBar.querySelectorAll('[data-set-diff]').forEach((b) => {
+            const isAct = Number(b.dataset.setDiff) === nextLv;
+            b.classList.toggle('active', isAct);
+            b.setAttribute('aria-checked', isAct ? 'true' : 'false');
+          });
+          const nameEl = document.getElementById('diff-active-name');
+          const descEl = document.getElementById('diff-active-desc');
+          const badgeEl = document.getElementById('diff-reward-badge');
+          if (nameEl) nameEl.textContent = curDiff.name;
+          if (descEl) descEl.textContent = curDiff.desc;
+          if (badgeEl) badgeEl.textContent = `Thưởng ×${curDiff.coinMult} Xu · ${curDiff.hearts} tim`;
+
+          // Nếu đang ở sảnh chính thì cập nhật số Xu/câu trên 4 thẻ Bento mà không phá DOM
+          if (gUi.lobbyTab === 'home') {
+            const jRew = container.querySelector('.poster-journey .gp-reward');
+            const jDesc = container.querySelector('.poster-journey .gp-bottom p');
+            const sRew = container.querySelector('.poster-speed .gp-reward');
+            const tRew = container.querySelector('.poster-timeline .gp-reward');
+            if (jRew) jRew.textContent = `+${curDiff.clearBonus} Xu`;
+            if (jDesc) jDesc.textContent = `Đi qua 4 khung cảnh màu nước Ghibli 3D, vượt ${curDiff.questions} câu hỏi mỗi chặng để chinh phục vườn Lời Chúa.`;
+            if (sRew) sRew.textContent = `×${curDiff.coinMult} Xu`;
+            if (tRew) tRew.textContent = `${getTimelineTargetCount(curDiff)} thẻ · ×${curDiff.coinMult} Xu`;
+            return;
+          }
+          // Nếu đang ở màn hình con, đợi 220ms cho pill trượt xong rồi mới cập nhật panel con
+          setTimeout(() => render(), 240);
+          return;
+        }
         render();
       });
     });
@@ -1940,14 +1984,6 @@
 
     container.querySelectorAll('[data-buy-title]').forEach((btn) => {
       btn.addEventListener('click', () => buyOrEquipShopTitle(btn.dataset.buyTitle));
-    });
-
-    document.getElementById('game-diff-range')?.addEventListener('input', (e) => {
-      const lv = Number(e.target.value) || 1;
-      if (lv !== gUi.difficulty) {
-        gUi.difficulty = lv;
-        render();
-      }
     });
 
     container.querySelectorAll('[data-lobby-tab]').forEach((btn) => {

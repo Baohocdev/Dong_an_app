@@ -30,7 +30,7 @@ except ImportError:
 APP_NAME = "Seed"
 APP_TITLE = "Seed — Học Thuộc Câu Gốc & Đọc Kinh Thánh"
 APP_ID = "DongAn.BibleMemory.Desktop.1"
-APP_VERSION = "1.1.9"
+APP_VERSION = "1.2.0"
 # Dán link trực tiếp tới file version.json (ví dụ GitHub Releases raw URL) để bật tự động cập nhật online:
 UPDATE_MANIFEST_URL = "https://github.com/Baohocdev/Dong_an_app/releases/latest/download/version.json"
 REMOTE_NOTICE_URL = "https://raw.githubusercontent.com/Baohocdev/Dong_an_app/main/notice.json"
@@ -911,7 +911,7 @@ def main():
         js_api=bridge,
         width=1180,
         height=780,
-        min_size=(840, 600),
+        min_size=(380, 520),
         background_color="#F6F1E7",
         text_select=True,
     )

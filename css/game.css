@@ -2044,13 +2044,13 @@ html[data-theme="dark"] .game-hub-tab.active {
 
 
 /* =========================================================
-   GAME LOBBY: 3 EQUAL POSTER CARDS & HORIZONTAL DIFFICULTY SLIDER
+   GAME LOBBY: MODERN SEGMENTED DIFFICULTY BAR & 2020s BENTO GRID
    ========================================================= */
 .diff-slider-panel {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 18px 22px 16px;
+  border-radius: 20px;
+  padding: 18px 20px 18px;
   box-shadow: var(--shadow-sm);
 }
 
@@ -2060,178 +2060,245 @@ html[data-theme="dark"] .game-hub-tab.active {
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .diff-slider-title {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
 }
 
 .diff-slider-title strong {
-  font-size: 0.96rem;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  font-weight: 700;
   color: var(--text);
+  letter-spacing: -0.01em;
 }
 
 .diff-active-name {
   color: var(--gold-deep);
 }
 
+html[data-theme="dark"] .diff-active-name {
+  color: #f3d27a;
+}
+
 .diff-active-desc {
-  font-size: 0.8rem;
+  font-size: 0.79rem;
   color: var(--text-secondary);
 }
 
 .diff-reward-badge {
   padding: 6px 13px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #1b2a4a, #24375f);
-  color: #f4d68c;
-  font-size: 0.8rem;
+  background: rgba(212, 168, 75, 0.12);
+  color: var(--gold-deep);
+  font-size: 0.78rem;
   font-weight: 700;
-  border: 1px solid rgba(224, 180, 84, 0.45);
+  border: 1px solid rgba(212, 168, 75, 0.34);
+  letter-spacing: 0.01em;
 }
 
-.diff-track-shell {
+html[data-theme="dark"] .diff-reward-badge {
+  background: rgba(232, 194, 107, 0.12);
+  color: #f4d68c;
+  border-color: rgba(232, 194, 107, 0.32);
+}
+
+/* Segmented Pill Track with Smooth Spring Sliding Indicator */
+.diff-seg-bar {
   position: relative;
-  padding-top: 12px;
-}
-
-.diff-track-rail {
-  position: relative;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--bg-soft);
-  border: 1px solid var(--border);
-  margin: 0 12.5%;
-  overflow: hidden;
-}
-
-.diff-track-fill {
-  height: 100%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #b68934 0%, #e5be67 55%, #f5da8c 100%);
-  box-shadow: 0 0 14px rgba(224, 180, 84, 0.55);
-  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.diff-range-input {
-  position: absolute;
-  top: 2px;
-  left: 12.5%;
-  width: 75%;
-  height: 28px;
-  margin: 0;
-  -webkit-appearance: none;
-  appearance: none;
-  background: transparent;
-  cursor: pointer;
-  z-index: 4;
-}
-
-.diff-range-input::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fff6d6 0%, #e0b454 55%, #9c7222 100%);
-  border: 3px solid #16223b;
-  box-shadow: 0 0 0 4px rgba(224, 180, 84, 0.28), 0 4px 12px rgba(15, 23, 42, 0.35);
-  transition: transform 0.16s ease, box-shadow 0.16s ease;
-}
-
-.diff-range-input::-webkit-slider-thumb:hover {
-  transform: scale(1.14);
-  box-shadow: 0 0 0 6px rgba(224, 180, 84, 0.36), 0 6px 16px rgba(15, 23, 42, 0.42);
-}
-
-.diff-stops-row {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 12px;
+  padding: 5px;
+  border-radius: 16px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  isolation: isolate;
 }
 
-.diff-stop-btn {
+html[data-theme="dark"] .diff-seg-bar {
+  background: rgba(9, 14, 26, 0.72);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.diff-seg-indicator {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 5px;
+  width: calc((100% - 10px) / 4);
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid rgba(212, 168, 75, 0.45);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.06);
+  transform: translateX(calc(var(--diff-idx, 0) * 100%));
+  transition:
+    transform 0.38s cubic-bezier(0.34, 1.35, 0.64, 1),
+    background 0.28s ease,
+    border-color 0.28s ease,
+    box-shadow 0.28s ease;
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform;
+}
+
+html[data-theme="dark"] .diff-seg-indicator {
+  background: linear-gradient(135deg, rgba(232, 194, 107, 0.22) 0%, rgba(212, 168, 75, 0.1) 100%);
+  border: 1px solid rgba(243, 210, 122, 0.52);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 245, 214, 0.18);
+}
+
+.diff-seg-bar[data-level="4"] .diff-seg-indicator {
+  border-color: rgba(245, 158, 11, 0.65);
+}
+
+.diff-seg-btn {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
-  padding: 8px 6px;
+  justify-content: center;
+  gap: 2px;
+  padding: 10px 6px;
   border-radius: 12px;
-  border: 1px solid transparent;
+  border: none;
   background: transparent;
   color: var(--text-secondary);
   cursor: pointer;
-  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  transition: color 0.22s ease, transform 0.14s ease;
+  user-select: none;
 }
 
-.diff-stop-btn:hover {
-  background: var(--bg-soft);
+.diff-seg-btn:hover {
   color: var(--text);
 }
 
-.diff-stop-btn.active {
-  background: rgba(212, 168, 75, 0.14);
-  border-color: rgba(212, 168, 75, 0.55);
+.diff-seg-btn:active {
+  transform: scale(0.97);
+}
+
+.diff-seg-btn.active {
   color: var(--text);
 }
 
-.diff-stop-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--border);
-  transition: background 0.2s ease, transform 0.2s ease;
+html[data-theme="dark"] .diff-seg-btn.active {
+  color: #fff9ec;
 }
 
-.diff-stop-btn.passed .diff-stop-dot,
-.diff-stop-btn.active .diff-stop-dot {
-  background: var(--gold);
-  transform: scale(1.25);
-}
-
-.diff-stop-btn strong {
-  font-size: 0.85rem;
+.diff-seg-label {
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
   font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
-.diff-stop-btn small {
-  font-size: 0.72rem;
-  opacity: 0.85;
+.diff-seg-meta {
+  font-size: 0.71rem;
+  font-weight: 500;
+  opacity: 0.72;
+  transition: opacity 0.22s ease, color 0.22s ease;
 }
 
-/* 4 Equal Game Poster Cards (2x2 Grid) */
+.diff-seg-btn.active .diff-seg-meta {
+  opacity: 1;
+  color: var(--gold-deep);
+}
+
+html[data-theme="dark"] .diff-seg-btn.active .diff-seg-meta {
+  color: #f3d27a;
+}
+
+@media (max-width: 520px) {
+  .diff-slider-panel {
+    padding: 14px;
+  }
+  .diff-seg-btn {
+    padding: 8px 3px;
+  }
+  .diff-seg-label {
+    font-size: 0.74rem;
+  }
+  .diff-seg-meta {
+    font-size: 0.62rem;
+  }
+}
+
+/* 2020s Asymmetric Bento Grid (7+5 / 5+7) for 4 Game Modes */
 .game-posters-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
 }
 
 .game-poster-card {
   position: relative;
-  min-height: 248px;
-  border-radius: 20px;
-  padding: 20px 20px 22px;
+  grid-column: span 6;
+  min-height: 256px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #101726;
+  box-shadow: 0 12px 32px rgba(8, 13, 24, 0.22);
+  color: #f8fafc;
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.26s ease,
+    box-shadow 0.34s ease;
+}
+
+.game-poster-card.bento-wide {
+  grid-column: span 7;
+}
+
+.game-poster-card.bento-compact {
+  grid-column: span 5;
+}
+
+.gp-bg {
+  position: absolute;
+  inset: 0;
   background-size: cover;
   background-position: center;
-  border: 1.5px solid rgba(224, 180, 84, 0.34);
-  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.16);
-  color: #f8fafc;
+  transform: scale(1.01);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+  z-index: 0;
+}
+
+.gp-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.04) 0%, transparent 45%),
+    linear-gradient(180deg, rgba(10, 15, 28, 0.18) 0%, rgba(10, 15, 28, 0.56) 46%, rgba(9, 13, 24, 0.92) 100%);
+  z-index: 1;
+}
+
+.gp-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  min-height: 256px;
+  padding: 20px 22px 22px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  cursor: pointer;
-  overflow: hidden;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.28s ease;
+  gap: 24px;
 }
 
 .game-poster-card:hover {
-  transform: translateY(-6px) scale(1.01);
-  border-color: #e6be68;
-  box-shadow: 0 22px 44px rgba(13, 21, 38, 0.32);
+  transform: translateY(-4px);
+  border-color: rgba(232, 194, 107, 0.48);
+  box-shadow: 0 22px 46px rgba(6, 10, 20, 0.36);
+}
+
+.game-poster-card:hover .gp-bg {
+  transform: scale(1.06);
 }
 
 .gp-top {
@@ -2244,26 +2311,30 @@ html[data-theme="dark"] .game-hub-tab.active {
 .gp-pill {
   padding: 5px 11px;
   border-radius: 999px;
-  background: rgba(15, 23, 42, 0.72);
-  backdrop-filter: blur(6px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: #f8fafc;
+  background: rgba(12, 18, 32, 0.56);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: rgba(248, 250, 252, 0.92);
+  letter-spacing: 0.01em;
 }
 
 .gp-pill.gold {
-  border-color: rgba(230, 190, 104, 0.55);
+  border-color: rgba(232, 194, 107, 0.38);
   color: #f6dc95;
 }
 
 .gp-reward {
-  padding: 4px 10px;
+  padding: 5px 11px;
   border-radius: 999px;
-  background: rgba(224, 180, 84, 0.22);
-  border: 1px solid rgba(230, 190, 104, 0.55);
-  color: #fae19e;
-  font-size: 0.74rem;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f8e5b0;
+  font-size: 0.73rem;
   font-weight: 700;
 }
 
@@ -2274,42 +2345,62 @@ html[data-theme="dark"] .game-hub-tab.active {
 }
 
 .gp-kicker {
-  font-size: 0.69rem;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  color: #e8c26b;
+  letter-spacing: 0.1em;
+  color: rgba(226, 232, 240, 0.72);
+  text-transform: uppercase;
 }
 
 .game-poster-card h3 {
-  font-family: var(--font-serif);
-  font-size: 1.42rem;
+  font-family: var(--font-sans);
+  font-size: 1.38rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
   color: #ffffff;
   margin: 0;
 }
 
 .game-poster-card p {
   font-size: 0.84rem;
-  line-height: 1.52;
-  color: rgba(226, 232, 240, 0.88);
+  line-height: 1.5;
+  color: rgba(226, 232, 240, 0.8);
   margin: 0 0 8px;
+  max-width: 48ch;
 }
 
 .gp-cta {
   display: inline-flex;
   align-items: center;
+  gap: 8px;
   align-self: flex-start;
   padding: 8px 15px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #d8ab4c, #e8c36c);
-  color: #141e33;
-  font-size: 0.82rem;
-  font-weight: 700;
-  transition: transform 0.18s ease, filter 0.18s ease;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-size: 0.81rem;
+  font-weight: 600;
+  transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+}
+
+.gp-cta-arrow {
+  display: inline-block;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .game-poster-card:hover .gp-cta {
-  transform: translateX(3px);
-  filter: brightness(1.06);
+  background: #f5f0e3;
+  border-color: #f5f0e3;
+  color: #111827;
+}
+
+.game-poster-card:hover .gp-cta-arrow {
+  transform: translateX(4px);
 }
 
 .game-subscreen-panel {
@@ -2331,12 +2422,16 @@ html[data-theme="dark"] .game-hub-tab.active {
   border: 1px solid var(--border);
 }
 
-@media (max-width: 920px) {
-  .game-posters-grid {
-    grid-template-columns: 1fr;
+@media (max-width: 860px) {
+  .game-poster-card,
+  .game-poster-card.bento-wide,
+  .game-poster-card.bento-compact {
+    grid-column: span 12;
+    min-height: 224px;
   }
-  .game-poster-card {
-    min-height: 230px;
+  .gp-content {
+    min-height: 224px;
+    padding: 18px;
   }
 }
 

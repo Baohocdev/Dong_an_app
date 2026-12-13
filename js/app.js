@@ -733,65 +733,6 @@
   }
 
   // ==========================================================================
-  // SEASONAL CHRISTMAS DECOR (Tự động ẩn sau 26/12 — dễ xóa trong 1 khối)
-  // ==========================================================================
-  function isChristmasSeason() {
-    const now = new Date();
-    const month = now.getMonth() + 1; // 1-12
-    const day = now.getDate();
-    return month === 12 && day >= 1 && day <= 26;
-  }
-
-  function renderChristmasDecor() {
-    if (!isChristmasSeason()) return '';
-    const flakes = [
-      { l: '6%',  d: '9s',  dl: '0s',    s: '4px', g: false },
-      { l: '16%', d: '12s', dl: '-3s',   s: '5px', g: true  },
-      { l: '28%', d: '10s', dl: '-6s',   s: '3px', g: false },
-      { l: '41%', d: '13s', dl: '-2s',   s: '5px', g: true  },
-      { l: '52%', d: '9.5s',dl: '-5s',   s: '4px', g: false },
-      { l: '63%', d: '11s', dl: '-1.5s', s: '4px', g: true  },
-      { l: '74%', d: '12.5s',dl: '-7s',  s: '3px', g: false },
-      { l: '85%', d: '10.5s',dl: '-4s',  s: '5px', g: true  },
-      { l: '93%', d: '11.5s',dl: '-8s',  s: '4px', g: false },
-    ];
-    return `
-      <div class="xmas-decor-layer" aria-hidden="true">
-        <div class="xmas-snow-field">
-          ${flakes.map((f) => `<span class="xmas-flake ${f.g ? 'is-gold' : ''}" style="left:${f.l};width:${f.s};height:${f.s};animation-duration:${f.d};animation-delay:${f.dl};"></span>`).join('')}
-        </div>
-        <svg class="xmas-garland-top" viewBox="0 0 180 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <g class="xmas-hang xmas-hang-1">
-            <line x1="28" y1="0" x2="28" y2="44" stroke="currentColor" stroke-width="1.2" opacity="0.65"/>
-            <polygon points="28,42 30.5,48 37,48.5 32,52.5 33.5,59 28,55.5 22.5,59 24,52.5 19,48.5 25.5,48" fill="currentColor"/>
-          </g>
-          <g class="xmas-hang xmas-hang-2">
-            <line x1="66" y1="0" x2="66" y2="62" stroke="currentColor" stroke-width="1.2" opacity="0.65"/>
-            <circle cx="66" cy="69" r="7" fill="currentColor" opacity="0.9"/>
-            <circle cx="63.5" cy="66.5" r="2" fill="#fff" opacity="0.55"/>
-          </g>
-          <g class="xmas-hang xmas-hang-3">
-            <line x1="108" y1="0" x2="108" y2="38" stroke="currentColor" stroke-width="1.2" opacity="0.65"/>
-            <path d="M108 38 L116 54 L100 54 Z" fill="currentColor" opacity="0.88"/>
-            <rect x="106.5" y="54" width="3" height="5" fill="currentColor" opacity="0.75"/>
-          </g>
-          <g class="xmas-hang xmas-hang-4">
-            <line x1="146" y1="0" x2="146" y2="54" stroke="currentColor" stroke-width="1.2" opacity="0.65"/>
-            <polygon points="146,52 148,57 153,57.5 149,61 150.2,66 146,63 141.8,66 143,61 139,57.5 144,57" fill="currentColor"/>
-          </g>
-        </svg>
-        <div class="xmas-santa-peek">
-          <img src="assets/christmas/xmas_santa.png" alt="" draggable="false" />
-        </div>
-        <div class="xmas-tree-hero">
-          <span class="xmas-star-glow"></span>
-          <img src="assets/christmas/xmas_tree.png" alt="" draggable="false" />
-        </div>
-      </div>
-    `;
-  }
-
-  // ==========================================================================
   // VIEW 1: DASHBOARD (Royal Navy & Warm Beige Luxury Calm)
   // ==========================================================================
   function renderDashboard() {
@@ -829,9 +770,8 @@
           : 'Tâm hồn an nghỉ trong Lời Ngài.');
 
     container.innerHTML = `
-      <!-- FULL-BLEED EDITORIAL HERO (Xanh Đêm Sâu + Vàng Đồng, không khung lồng khung) -->
-      <section class="dash-hero-bleed ${isChristmasSeason() ? 'has-xmas-decor' : ''}">
-        ${renderChristmasDecor()}
+      <!-- FULL-BLEED EDITORIAL HERO -->
+      <section class="dash-hero-bleed">
         <div class="dash-hero-inner">
           <div class="dash-hero-topbar">
             <div class="dash-greet-cluster">
